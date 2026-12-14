@@ -45,8 +45,33 @@ with sync_playwright() as pw:
         for book,chapter,verse in [('GEN',1,1),('ACT',2,37)]:
             run(edition+' '+book+'.'+str(chapter),lambda b=book,c=chapter,v=verse,e=edition:passage(b,c,v,e))
     def commentary():
-        page.wait_for_function("()=>document.querySelectorAll('#voices .voice').length>0",timeout=15000)
-        return page.evaluate("()=>({indexed:Object.keys(state.index.verse_routes[String(state.verse)]||{}),rendered:document.querySelectorAll('#voices .voice').length})")
+        evidence=[]
+        # The current reader is availability-gated. Select a verse, open
+        # the commentary chooser, then open each indexed author's reading unit.
+        for book,chapter,verse,names in [
+            ('ACT',2,37,['Matthew Henry','John Calvin','Adam Clarke','Jamieson–Fausset–Brown','John Gill']),
+            ('GEN',1,1,['Keil & Delitzsch']),
+        ]:
+            passage(book,chapter,verse,'KJV1769')
+            verse_button=page.locator(f'button.reader-verse[data-verse="{verse}"]').first
+            verse_button.wait_for(state='visible',timeout=15000)
+            verse_button.evaluate('(el)=>el.click()')
+            page.wait_for_function("()=>document.body.classList.contains('study-open')",timeout=10000)
+            launch=page.locator('#modernCommentaryMenu button.study-launch').filter(has_text='Commentary').first
+            launch.wait_for(state='visible',timeout=15000)
+            launch.click()
+            for i,name in enumerate(names):
+                choice=page.locator('#studyOverlayBody button.available-author').filter(has_text=name)
+                choice.wait_for(state='visible',timeout=15000)
+                choice.click()
+                page.wait_for_function("""()=>document.querySelector('#studyOverlay[data-view="author"]')&&Array.from(document.querySelectorAll('#studyOverlayBody .commentary-reading-unit')).some(el=>el.innerText.trim().length>40)""",timeout=20000)
+                info=page.evaluate("""()=>({author:activeAuthor?.name,units:[...document.querySelectorAll('#studyOverlayBody .commentary-reading-unit')].map(el=>el.innerText.trim().length)})""")
+                check(info['author']==name and any(n>40 for n in info['units']),'Wrong author or missing passage text '+name)
+                evidence.append({'book':book,'chapter':chapter,'verse':verse,**info})
+                if i<len(names)-1:
+                    page.locator('#studyOverlayBack').click()
+        check(len(evidence)==6,'All six historical authors must render')
+        return evidence
     run('Historical commentary renders from preserved source',commentary)
     def data_test(url):
         return page.evaluate("""async u=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status+' '+u);const data=await r.json();if(!data||typeof data!=='object')throw Error('Not JSON');return {keys:Object.keys(data).slice(0,8),length:JSON.stringify(data).length}}""",url)
