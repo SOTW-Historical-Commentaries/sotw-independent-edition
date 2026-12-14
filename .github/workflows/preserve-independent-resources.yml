@@ -38,27 +38,29 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = "SOTW-Historical-Commentaries/sotw-independent-edition"
-          release_id() {
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate \
-              --jq '.[] | select(.tag_name == "independent-recovery-2026-12-14") | .id'
-          }
-          id="$(release_id)"
-          if [ -z "$id" ]; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft \
-              --target 3890e93d8c7b60e56698cda8fa11b60d0cfd3503 \
-              --title "Independent Edition recovery resources | 2026-12-14" \
-              --notes "Preservation-only draft. Exact source revisions and checksums. Not a public release or website deployment. Rights review, external vendor assets, recovery routing and browser acceptance remain pending."
-            id="$(release_id)"
-          fi
-          [[ "$id" =~ ^[0-9]+$ ]]
-          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq .draft)" = true
+          # Draft releases are addressed by numeric ID, not an unpublished tag.
+          id=482334733
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id")"
+          test "$(jq -r .draft <<< "$release")" = true
+          test "$(jq -r .tag_name <<< "$release")" = "$TAG"
+          test "$(jq -r .target_commitish <<< "$release")" = "3890e93d8c7b60e56698cda8fa11b60d0cfd3503"
+          upload_url="$(jq -r .upload_url <<< "$release")"
+          upload_url="${upload_url%%\{*}"
+          test "$upload_url" = "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$id/assets"
           cd "$RUNNER_TEMP/recovery-assets"
           for f in *.zip RECOVERY_INDEX.json SHA256SUMS.txt; do
             expected="$(sha256sum "$f" | cut -d' ' -f1)"
             assets="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100")"
             aid="$(jq -r --arg n "$f" '.[]|select(.name==$n)|.id' <<< "$assets")"
             if [ -z "$aid" ]; then
-              gh release upload "$TAG" "$f" --repo "$GITHUB_REPOSITORY"
+              [[ "$f" =~ ^[A-Za-z0-9_.-]+$ ]]
+              curl --silent --show-error --fail-with-body --request POST \
+                --header "Authorization: Bearer $GH_TOKEN" \
+                --header "Accept: application/vnd.github+json" \
+                --header "Content-Type: application/octet-stream" \
+                --data-binary "@$f" "$upload_url?name=$f" \
+                --output "$RUNNER_TEMP/upload-result.json"
+              test "$(jq -r .state "$RUNNER_TEMP/upload-result.json")" = uploaded
               assets="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100")"
               aid="$(jq -r --arg n "$f" '.[]|select(.name==$n)|.id' <<< "$assets")"
             fi
@@ -78,7 +80,7 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq .draft)" = true
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" --jq length)" -eq 13
           echo "PASS: eleven verified snapshots plus index and checksums; draft release ID $id. Recovery and rights gates remain pending." >> "$GITHUB_STEP_SUMMARY"
-          echo "https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
+          jq -r .html_url <<< "$release" >> "$GITHUB_STEP_SUMMARY"
       - name: Retain audit reports
         uses: actions/upload-artifact@v4
         if: success()
