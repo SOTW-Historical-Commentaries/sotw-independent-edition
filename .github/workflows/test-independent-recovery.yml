@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/test-independent-recovery.yml'
+      - 'scripts/test-recovery-browser.py'
+      - 'scripts/recover-independent.py'
+      - 'recovery/RECOVERY_LOCK.json'
 permissions:
   contents: write
 concurrency:
