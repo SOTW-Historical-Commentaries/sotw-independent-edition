@@ -1,0 +1,11 @@
+/* One flat pinned footer; existing header and study UI stay unchanged. */
+.mobile-beta #chapterFooter{position:fixed;bottom:0;left:var(--chapter-footer-left,0px);width:var(--chapter-footer-width,100%);z-index:59;display:flex;justify-content:space-between;align-items:flex-start;box-sizing:border-box;height:calc(58px + env(safe-area-inset-bottom,0px));padding:0 12px env(safe-area-inset-bottom,0px);background:#11191e;border-top:1px solid #2d3d46;color:#a7bec7}
+.mobile-beta #chapterFooter[hidden],.mobile-beta.study-open:not(.desktop-workspace) #chapterFooter{display:none!important}
+.mobile-beta #chapterFooter button{display:inline-flex;align-items:center;gap:5px;justify-content:center;min-height:49px;padding:0 8px;border:0;background:transparent;color:inherit;font:var(--chapter-footer-font,600 18.7px/1.2 system-ui);color:inherit;cursor:pointer;box-shadow:none;border-radius:0}
+.mobile-beta #chapterFooter button[hidden]{display:none!important}
+.mobile-beta #chapterFooter button:disabled{opacity:.5;cursor:wait}
+.mobile-beta #chapterFooter button:focus-visible{outline:2px solid #97c3d0;outline-offset:-3px}
+.mobile-beta #chapterFooter svg{width:20px;height:20px;flex:none;color:var(--chapter-footer-chevron,#a9c0ca)}
+.mobile-beta #chapterFooter .chapter-next{margin-left:auto}
+.mobile-beta.beta-light #chapterFooter{background:#fbfbf8;border-top-color:#d4dfdd;color:#315b69}
+.mobile-beta.chapter-footer-visible #verses{max-height:var(--chapter-reading-height,none)!important;min-height:0!important}

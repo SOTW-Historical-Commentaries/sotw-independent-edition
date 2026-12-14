@@ -1,0 +1,46 @@
+name: Extract CCEL JFB XML
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and extract original archive
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib, hashlib, subprocess
+          p = pathlib.Path('sources/ccel/original-xml')
+          z = p / 'jfb-original.zip'
+          assert subprocess.check_output(['git','hash-object',str(z)], text=True).strip() == '595478fb64a96389feda3771e58a5754dcc5b8d7'
+          with zipfile.ZipFile(z) as f:
+              assert f.testzip() is None
+              names = [n for n in f.namelist() if pathlib.PurePosixPath(n).name == 'jfb.xml']
+              assert len(names) == 1
+              assert f.getinfo(names[0]).file_size < 100 * 1024 * 1024
+              data = f.read(names[0])
+          assert b'<ThML' in data[:10000]
+          out = p / 'jfb.xml'
+          assert not out.exists() or out.read_bytes() == data
+          out.write_bytes(data)
+          assert out.read_bytes() == data
+          manifest = p / 'JFB-SHA256SUMS.txt'
+          sums = ''.join(hashlib.sha256(x.read_bytes()).hexdigest() + '  ' + x.name + '\n' for x in [z,out])
+          assert not manifest.exists() or manifest.read_text() == sums
+          manifest.write_text(sums)
+          print(sums)
+          PY
+          cd sources/ccel/original-xml
+          sha256sum -c JFB-SHA256SUMS.txt
+      - name: Commit extracted source only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- sources/ccel/original-xml/jfb.xml sources/ccel/original-xml/JFB-SHA256SUMS.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preserve extracted CCEL JFB original XML"
+          git push origin HEAD:main

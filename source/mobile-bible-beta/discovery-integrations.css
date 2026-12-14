@@ -1,0 +1,477 @@
+/* SOTW v0.17.3 historical Bible Topic UI.
+   Single source-index adapter, no People/Place cards, no duplicate BSB form grid. */
+.mobile-beta .discovery-search-label{
+ font:700 11px/1.4 system-ui;text-transform:uppercase;letter-spacing:.07em;
+ color:#a9c5cf;margin:17px 0 7px;padding-top:10px;border-top:1px solid #40535c;
+}
+.mobile-beta .discovery-hit{
+ display:block!important;width:100%;text-align:left!important;
+ white-space:normal!important;overflow-wrap:anywhere;
+}
+.mobile-beta .discovery-search-loading{font:12px/1.5 system-ui;color:#9eb6be;padding:6px 0}
+.mobile-beta .discovery-search-loading[hidden],
+.mobile-beta .discovery-verse-body[hidden]{display:none!important}
+.mobile-beta #sotwDiscoveryDetail{z-index:190!important}
+.mobile-beta #sotwDiscoveryDetail .modal-content{
+ width:min(590px,calc(100vw - 24px))!important;
+ max-height:83svh!important;overflow:auto!important;background:#192931!important;
+ border:1px solid #546b75;border-radius:14px;padding:16px;color:#dfeaf0;
+}
+.mobile-beta .discovery-detail-body{margin:12px 0 8px}
+.mobile-beta .discovery-heading{
+ font:650 16px/1.35 Georgia,serif;color:#e3f0f3;margin:14px 0 9px;
+}
+.mobile-beta .discovery-note{
+ font:12px/1.55 system-ui;color:#b5cbd3;margin:7px 0 10px;
+}
+.mobile-beta .discovery-guide{font:12px/1.5 system-ui;color:#a9c6cf;margin:10px 0}
+.mobile-beta .discovery-error{font:12px/1.5 system-ui;color:#f0b8a8;padding:9px 0}
+.mobile-beta .discovery-topic-groups{display:grid;gap:0;margin:9px 0 12px;min-width:0}
+.mobile-beta .discovery-topic-group{
+ min-width:0;border:0;border-bottom:1px solid #40545d;border-radius:0;
+ background:transparent;padding:0;
+}
+.mobile-beta .discovery-topic-summary{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ cursor:pointer;min-height:46px;padding:10px 1px;font:650 14px/1.4 system-ui;
+ color:#e1edf1;list-style-position:inside;
+}
+.mobile-beta .discovery-topic-summary span{flex:1;min-width:0;overflow-wrap:anywhere}
+.mobile-beta .discovery-topic-summary small{
+ color:#acc7cf;font:11px/1.4 system-ui;white-space:nowrap;
+}
+.mobile-beta .discovery-topic-group[open] .discovery-topic-summary{
+ border-bottom:0;margin-bottom:0;
+}
+.mobile-beta .discovery-source-heading{
+ font:11px/1.45 system-ui;color:#aac3cc;margin:8px 0;
+}
+.mobile-beta .discovery-passage-list{
+ display:grid;gap:1px;margin:5px 0 6px;min-width:0;
+}
+.mobile-beta .discovery-citation{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ width:100%;min-width:0;min-height:42px;text-align:left;
+ padding:9px 7px;border:0;border-bottom:1px solid #344f5a;border-radius:0;
+ background:transparent;color:#e3f2f5;font:13px/1.45 system-ui;
+ overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation;text-decoration:none;
+}
+.mobile-beta .discovery-citation:hover,.mobile-beta .discovery-launch:hover{
+ background:#304852;
+}
+.mobile-beta .discovery-citation:focus-visible,.mobile-beta .discovery-more:focus-visible{
+ outline:2px solid #b9e3f1;outline-offset:2px;
+}
+.mobile-beta .discovery-more{
+ display:block;width:100%;min-height:38px;text-align:left;
+ padding:8px 7px;margin:1px 0 8px;background:transparent;
+ color:#b9dce8;border:0;border-radius:5px;
+ font:600 12px/1.4 system-ui;cursor:pointer;
+}
+.mobile-beta .discovery-link{
+ display:inline-block;font:12px/1.5 system-ui;color:#bbdfeb;
+ margin:12px 0 7px;text-decoration:underline;
+}
+.mobile-beta .discovery-study{
+ border:1px solid #405a65;background:#253b46;border-radius:11px;
+ margin:9px 0 13px;padding:0;
+}
+.mobile-beta .discovery-launch{
+ width:100%;padding:13px 15px;min-height:50px;text-align:left;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ border:0;border-radius:11px;background:transparent;
+ color:#e1eff2;font:650 15px system-ui;cursor:pointer;
+}
+.mobile-beta .discovery-launch-meta{
+ color:#afc9d1;font:400 12px system-ui;white-space:nowrap;
+}
+.mobile-beta .discovery-verse-body:not([hidden]){padding:0 12px 12px}
+.mobile-beta .discovery-launch:focus-visible{outline:2px solid #b9e3f1;outline-offset:2px}
+.mobile-beta.beta-light .discovery-study{background:#f3f7f5;border-color:#b4cbcc}
+.mobile-beta.beta-light .discovery-launch{background:transparent;color:#29424a}
+.mobile-beta.beta-light .discovery-launch-meta{color:#4b6670}
+.mobile-beta.beta-light .discovery-topic-group{background:transparent;border-color:#cfdddd;color:#29424a}
+.mobile-beta.beta-light .discovery-citation{background:transparent;color:#24424a;border-color:#d5e1e2}
+.mobile-beta.beta-light .discovery-more{color:#315762;border-color:transparent}
+.mobile-beta.beta-light .discovery-note,
+.mobile-beta.beta-light .discovery-guide,
+.mobile-beta.beta-light .discovery-source-heading,
+.mobile-beta.beta-light .discovery-topic-summary small{color:#526e76}
+.mobile-beta.beta-light .discovery-heading,.mobile-beta.beta-light .discovery-topic-summary{
+ color:#24424a;
+}
+.mobile-beta.beta-light #sotwDiscoveryDetail .modal-content{
+ background:#fbfdfb!important;color:#29434d;border-color:#a2b8bd!important;
+}
+.mobile-beta.beta-light .discovery-search-label{color:#587c87}
+@media(max-width:600px){
+ .mobile-beta #sotwDiscoveryDetail .modal-content{
+  width:calc(100vw - 20px)!important;max-height:88svh!important;
+ }
+ .mobile-beta .discovery-topic-summary{min-height:44px}
+ .mobile-beta .discovery-topic-summary small{font-size:10px}
+}
+
+/* Verse-study topics: reading-oriented references, not a nested index table. */
+.mobile-beta .discovery-verse-heading{margin:12px 1px 0;font:650 16px/1.35 system-ui}
+.mobile-beta .discovery-verse-topic .discovery-topic-content{padding:0 1px 10px}
+.mobile-beta .discovery-verse-topic-section{margin:2px 0 7px;padding:7px 0 0;min-width:0}
+.mobile-beta .discovery-verse-topic-section+.discovery-verse-topic-section{
+ border-top:1px solid #354d56;padding-top:11px
+}
+.mobile-beta .discovery-section-title{
+ margin:0 0 4px;font:600 12px/1.45 system-ui;color:#c4dbe1;
+ text-transform:none;letter-spacing:0
+}
+.mobile-beta .discovery-reference-entry{min-width:0}
+.mobile-beta .discovery-citation::after{content:"›";flex:none;font-size:19px;line-height:1;opacity:.75}
+.mobile-beta .discovery-topic-group[open]>.discovery-topic-summary{color:#f0fafb}
+.mobile-beta .discovery-topic-summary:focus-visible{outline:2px solid #b9e3f1;outline-offset:2px}
+.mobile-beta.beta-light .discovery-verse-topic-section+.discovery-verse-topic-section{border-color:#d5e1e2}
+.mobile-beta.beta-light .discovery-section-title{color:#345864}
+.mobile-beta.beta-light .discovery-topic-group[open]>.discovery-topic-summary{color:#24424a}
+
+/* Mobile reading hierarchy: strong subjects, clear subsections, calm citations.
+   Avoid the previous nested cards; headings remain historical index groupings. */
+.mobile-beta .discovery-close-topics{
+ display:block;width:100%;min-height:46px;margin:20px 0 5px;
+ padding:10px 12px;border:1px solid #648d9a;border-radius:8px;
+ background:transparent;color:#d4ebf0;font:650 15px/1.35 system-ui;
+ cursor:pointer;text-align:center;
+}
+.mobile-beta .discovery-close-topics:focus-visible{
+ outline:2px solid #b9e3f1;outline-offset:2px
+}
+.mobile-beta.beta-light .discovery-close-topics{
+ color:#305a66;border-color:#9bb8bf
+}
+@media(max-width:600px){
+ .mobile-beta .discovery-study .discovery-verse-body:not([hidden]){
+  padding:0 7px 9px
+ }
+ .mobile-beta .discovery-study .discovery-verse-heading{
+  font:700 13px/1.4 system-ui;text-transform:uppercase;
+  letter-spacing:.09em;color:#9ec8d4;margin:18px 0 7px
+ }
+ .mobile-beta .discovery-study .discovery-verse-body>.discovery-note{
+  font:400 14px/1.55 system-ui;margin:2px 0 16px;
+  color:#b7cdd4
+ }
+ .mobile-beta .discovery-study .discovery-topic-groups{margin:3px 0 6px}
+ .mobile-beta .discovery-study .discovery-verse-topic{
+  border-bottom:1px solid #4b6670;padding:0 0 5px
+ }
+ .mobile-beta .discovery-study .discovery-verse-topic>.discovery-topic-summary{
+  list-style:none;min-height:44px;
+   padding:7px 3px 7px 8px;margin:2px 0 3px;
+  border-left:3px solid #80c7d6;
+  color:#f1f9fb;font:750 19px/1.3 system-ui;letter-spacing:-.015em
+ }
+ .mobile-beta .discovery-study .discovery-verse-topic>.discovery-topic-summary::-webkit-details-marker{display:none}
+ .mobile-beta .discovery-study .discovery-verse-topic>.discovery-topic-summary::after{
+  content:"⌄";flex:none;color:#a5cbd6;font:700 21px/1 system-ui
+ }
+ .mobile-beta .discovery-study .discovery-verse-topic[open]>.discovery-topic-summary::after{
+  content:"⌃"
+ }
+ .mobile-beta .discovery-study .discovery-verse-topic .discovery-topic-content{
+  padding:0 1px 4px 8px
+ }
+ .mobile-beta .discovery-study .discovery-verse-topic-section{
+  margin:0 0 8px;padding:8px 0 1px
+ }
+ .mobile-beta .discovery-study .discovery-verse-topic-section+.discovery-verse-topic-section{
+  border-top:1px solid #4a6570;padding-top:11px
+ }
+ .mobile-beta .discovery-study .discovery-section-title{
+  margin:0 0 5px;
+   color:#bde2eb;font:750 14.5px/1.4 system-ui;
+  letter-spacing:0
+ }
+ .mobile-beta .discovery-study .discovery-citation{
+  min-height:44px;padding:8px 5px;
+   color:#ecf5f7;font:400 16px/1.4 system-ui;
+  border-color:#405c67
+ }
+ .mobile-beta .discovery-study .discovery-citation::after{
+  font-size:21px;color:#aacdd7
+ }
+ .mobile-beta .discovery-study .discovery-more{
+  min-height:42px;width:max-content;max-width:100%;padding:8px 12px 8px 5px;margin:6px 0 8px;
+   font:800 14px/1.3 system-ui;color:#d4f4fb;
+   background:#365664;border:1px solid #709aa8;border-radius:6px
+ }
+ .mobile-beta .discovery-study .discovery-launch{
+  min-height:46px;padding:9px 12px;font-size:14.5px
+ }
+ .mobile-beta .discovery-study .discovery-launch-meta{
+  font-size:12px
+ }
+ .mobile-beta.beta-light .discovery-study .discovery-verse-heading{color:#426b76}
+ .mobile-beta.beta-light .discovery-study .discovery-verse-body>.discovery-note{color:#496b76}
+ .mobile-beta.beta-light .discovery-study .discovery-verse-topic>.discovery-topic-summary{
+  color:#213f49;border-left-color:#347b90
+ }
+ .mobile-beta.beta-light .discovery-study .discovery-verse-topic>.discovery-topic-summary::after{
+  color:#497782
+ }
+ .mobile-beta.beta-light .discovery-study .discovery-section-title{color:#2e6373}
+ .mobile-beta.beta-light .discovery-study .discovery-citation{color:#294b55;border-color:#c9dbdf}
+ .mobile-beta.beta-light .discovery-study .discovery-more{color:#205665;background:#dcecef;border-color:#8caeb8}
+ .mobile-beta.beta-light .discovery-study .discovery-verse-topic{border-color:#b6cdd4}
+}
+
+
+/* Nested citation groups are collapsed independently of their topic. */
+.discovery-subtopic-references{margin:0;padding:0}
+.discovery-subtopic-summary{cursor:pointer;list-style-position:inside;min-height:40px;padding:10px 2px;font-weight:700;color:inherit}
+.discovery-subtopic-summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.discovery-subtopic-body{padding:2px 0 6px 10px}
+
+/* Shared inline historical topic citations: flat, theme-inherited reading surface. */
+.mobile-beta .discovery-inline-heading{display:flex;align-items:center;gap:6px}
+.mobile-beta .discovery-inline-trigger{flex:1;text-align:left;cursor:pointer;font:inherit}
+.mobile-beta .discovery-inline-trigger::after,.mobile-beta .discovery-inline-book::after{content:none!important}
+.mobile-beta .discovery-inline-close{border:0;background:transparent;color:inherit;font:700 23px system-ui;min-width:44px;min-height:44px;cursor:pointer}
+.mobile-beta .discovery-inline-preview{padding:4px 8px 10px;margin:0 0 12px;border-bottom:1px solid currentColor;color:inherit;display:flow-root}
+.mobile-beta .discovery-inline-text p{font:inherit;line-height:1.65;margin:8px 0}
+.mobile-beta .discovery-inline-book{display:flex;justify-content:center;align-items:center;float:right;width:44px;min-height:44px;border:0;background:transparent;color:inherit}
+.mobile-beta .discovery-inline-close:focus-visible,.mobile-beta .discovery-inline-trigger:focus-visible,.mobile-beta .discovery-inline-book:focus-visible{outline:2px solid currentColor}
+
+/* Same topic reading presentation for Search and Verse Tools. */
+.mobile-beta #sotwDiscoveryDetail .discovery-heading{font:750 19px/1.3 system-ui;letter-spacing:-.015em;border-left:3px solid #80c7d6;padding:8px;margin:12px 0}
+.mobile-beta.beta-light #sotwDiscoveryDetail .discovery-heading{border-left-color:#347b90}
+.mobile-beta #sotwDiscoveryDetail .discovery-verse-topic-section{margin:0 0 8px;padding:8px 0 1px}
+.mobile-beta #sotwDiscoveryDetail .discovery-subtopic-summary,.mobile-beta .discovery-study .discovery-subtopic-summary{font:700 15px/1.4 system-ui;min-height:44px}
+.mobile-beta #sotwDiscoveryDetail .discovery-inline-trigger,.mobile-beta .discovery-study .discovery-inline-trigger{font:400 16px/1.4 system-ui;min-height:44px;padding:8px 5px}
+.mobile-beta #sotwDiscoveryDetail .discovery-more,.mobile-beta .discovery-study .discovery-more-topics{min-height:42px;width:max-content;max-width:100%;padding:8px 12px;margin:6px 0 8px;font:700 14px/1.3 system-ui;color:#d4f4fb;background:#365664;border:1px solid #709aa8;border-radius:6px}
+.mobile-beta.beta-light #sotwDiscoveryDetail .discovery-more,.mobile-beta.beta-light .discovery-study .discovery-more-topics{color:#205665;background:#dcecef;border-color:#8caeb8}
+
+/* Attribution stays visible while topic content scrolls, without covering text. */
+.mobile-beta #sotwDiscoveryDetail .modal-content{display:flex;flex-direction:column;overflow:hidden!important;min-height:0}
+.mobile-beta #sotwDiscoveryDetail .modal-head{flex:none}
+.mobile-beta #sotwDiscoveryDetail .discovery-detail-body{overflow:auto;min-height:0;overscroll-behavior:contain;flex:1 1 auto}
+.mobile-beta .discovery-pinned-source{flex:none;padding:8px 10px max(8px,env(safe-area-inset-bottom));border-top:1px solid #546b75;background:#192931;color:#bbdfeb;z-index:4;text-align:center}
+.mobile-beta .discovery-pinned-source[hidden]{display:none!important}
+.mobile-beta .discovery-pinned-source .discovery-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:4px 8px;border:0;background:transparent;color:inherit;font:500 13px/1.4 system-ui;cursor:pointer;text-decoration:underline}
+.mobile-beta .discovery-study-source{position:sticky;bottom:0;margin:0 -16px -16px;box-shadow:0 -5px 14px #0004}
+.mobile-beta section.discovery-source-active{scroll-padding-bottom:70px}
+.mobile-beta.beta-light .discovery-pinned-source{background:#f7faf7;color:#315762;border-color:#b4cbcc}
+.mobile-beta #sotwTopicAttribution{z-index:240!important}
+.mobile-beta #sotwTopicAttribution .modal-content{max-width:590px;overscroll-behavior:contain}
+
+/* Resource-specific attribution belongs to the end of its list, never the viewport. */
+.mobile-beta .discovery-link{display:inline-block;max-width:100%;padding:4px 0;margin:10px 0 5px;border:0;background:transparent;color:#bbdfeb;font:400 12px/1.5 system-ui;text-decoration:underline;text-align:left;cursor:pointer;justify-self:start}
+.mobile-beta.beta-light .discovery-link{color:#315762}
+
+/* Shared bottom disclosure controls: part of the normal reading flow. */
+.mobile-beta .shared-bottom-collapse{display:block;width:100%;min-height:44px;margin:10px 0 4px;padding:10px 8px;border:1px solid #70909b;border-radius:6px;background:transparent;color:inherit;font:650 13px/1.4 system-ui;cursor:pointer;text-align:center}
+.mobile-beta.beta-light .shared-bottom-collapse{border-color:#9bb8bf}
+.mobile-beta .shared-bottom-collapse:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Topics pilot: pinned sibling of the scroll pane, not an overlay. */
+.mobile-beta .shared-context-nav[hidden],.mobile-beta .shared-context-action[hidden]{display:none!important}
+.mobile-beta .shared-context-nav{flex:0 0 auto;min-width:0;margin:0;padding:6px 4px max(6px,env(safe-area-inset-bottom));border-top:1px solid #526b75;background:#192931;color:#d7edf2;z-index:3}
+.mobile-beta .shared-context-crumb{font:600 12px/1.4 system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 4px 3px}
+.mobile-beta .shared-context-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap}
+.mobile-beta .shared-context-action{min-height:44px;max-width:100%;padding:7px 9px;border:0;background:transparent;color:inherit;font:650 13px/1.3 system-ui;cursor:pointer;overflow-wrap:anywhere;text-align:right}
+.mobile-beta .shared-context-action:focus-visible{outline:2px solid currentColor}
+.mobile-beta.beta-light .shared-context-nav{background:#f7faf7;color:#294b55;border-color:#b4cbcc}
+.mobile-beta:not(.study-open) .shared-context-nav[data-context-surface="overview"],.mobile-beta:has(#studyOverlay.is-open) .shared-context-nav[data-context-surface="overview"]{display:none!important}
+
+/* Contextual navigation in modal and overlay scrolling surfaces. */
+.mobile-beta #studyOverlay.is-open>.shared-context-nav:not([hidden]){display:block!important}
+.mobile-beta #readerSearchModal .shared-context-nav,.mobile-beta #sotwDiscoveryDetail .shared-context-nav,.mobile-beta #studyOverlay .shared-context-nav{flex-shrink:0;width:100%;}
+.mobile-beta #studyOverlayBody{min-height:0}
+
+/* Search uses the accepted flat study hierarchy, independently of study-open. */
+.mobile-beta #readerSearchModal #modernSearchResults{gap:0}
+.mobile-beta #readerSearchModal .sotw-search-expandable,.mobile-beta #readerSearchModal .universal-name-card,.mobile-beta #readerSearchModal .sotw-passage-evidence{border:0!important;border-bottom:1px solid #4b6670!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:3px 0 9px}
+.mobile-beta #readerSearchModal .sotw-search-expandable>summary,.mobile-beta #readerSearchModal .universal-name-card>summary,.mobile-beta #readerSearchModal .shared-qa-row>summary{display:flex!important;align-items:center;justify-content:space-between;gap:8px;list-style:none;min-height:44px;border:0!important;border-left:3px solid #80c7d6!important;border-radius:0!important;background:transparent!important;padding:7px 3px 7px 8px!important;margin:2px 0 3px!important;color:#f1f9fb;font:750 19px/1.3 system-ui!important;text-transform:none;letter-spacing:-.015em}
+.mobile-beta #readerSearchModal :is(.sotw-search-expandable,.universal-name-card,.shared-qa-row)>summary::-webkit-details-marker{display:none}
+.mobile-beta #readerSearchModal :is(.sotw-search-expandable,.universal-name-card,.shared-qa-row)>summary::after{content:"⌄"!important;flex:none;color:#a5cbd6;font:700 21px/1 system-ui}
+.mobile-beta #readerSearchModal :is(.sotw-search-expandable,.universal-name-card,.shared-qa-row)[open]>summary::after{content:"⌃"!important}
+.mobile-beta #readerSearchModal :is(.discovery-hit,.sotw-search-scripture){min-height:44px;border:0!important;border-bottom:1px solid #405c67!important;border-radius:0!important;background:transparent!important;padding:8px 5px!important;font:400 16px/1.4 system-ui!important;box-shadow:none!important}
+.mobile-beta #readerSearchModal :is(.shared-qa-content,.universal-name-detail){padding-left:8px}
+.mobile-beta #readerSearchModal .universal-qa-results{gap:0}
+.mobile-beta #readerSearchModal .discovery-inline-trigger{font:400 16px/1.4 system-ui;min-height:44px;padding:8px 5px}
+.mobile-beta #sotwDiscoveryDetail .discovery-inline-trigger{border-color:#405c67}
+.mobile-beta.beta-light #readerSearchModal :is(.sotw-search-expandable,.universal-name-card,.shared-qa-row)>summary{color:#213f49;border-left-color:#347b90!important}
+.mobile-beta.beta-light #readerSearchModal :is(.sotw-search-expandable,.universal-name-card,.shared-qa-row)>summary::after{color:#497782}
+.mobile-beta.beta-light #readerSearchModal :is(.sotw-search-expandable,.universal-name-card,.sotw-passage-evidence,.discovery-hit,.sotw-search-scripture){border-bottom-color:#c9dbdf!important}
+.mobile-beta.beta-light #sotwDiscoveryDetail .discovery-inline-trigger{border-color:#c9dbdf}
+
+/* Fixed Search workspace; source arrivals only change the scrollable content. */
+.mobile-beta #readerSearchModal .modal-content,.mobile-beta #sotwDiscoveryDetail .modal-content{box-sizing:border-box!important;width:min(590px,calc(100vw - 24px))!important;height:min(760px,calc(100% - 24px))!important;max-height:none!important;flex:0 0 auto;min-height:0!important;overflow:hidden!important}
+.mobile-beta #readerSearchModal #modernSearchResults{flex:1 1 0!important;min-height:0!important;align-content:start;overflow-y:auto}
+.mobile-beta #readerSearchModal .shared-context-nav:not([hidden]),.mobile-beta #sotwDiscoveryDetail .shared-context-nav:not([hidden]){flex:0 0 auto;margin-top:auto;box-sizing:border-box}
+.mobile-beta #readerSearchModal .discovery-search-loading{margin:0;font-size:12px;min-height:0}
+/* Same heading geometry as Verse Tools: accent belongs to the heading,
+   separator belongs to its surrounding row. */
+.mobile-beta #readerSearchModal .discovery-hit{display:flex!important;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:44px;font:750 19px/1.3 system-ui!important;letter-spacing:-.015em;border:0!important;border-left:3px solid #80c7d6!important;border-radius:0!important;padding:7px 3px 7px 8px!important;margin:2px 0 3px!important;color:#f1f9fb!important}
+.mobile-beta #readerSearchModal .search-topic-row{min-width:0;border-bottom:1px solid #4b6670;padding:0 0 5px}
+.mobile-beta.beta-light #readerSearchModal .search-topic-row{border-color:#b6cdd4}
+.mobile-beta #readerSearchModal .sotw-search-topics-group>.sotw-search-expandable{border-bottom:0!important}
+.mobile-beta #readerSearchModal .discovery-hit::before{content:none!important}
+.mobile-beta #readerSearchModal .discovery-hit::after{content:"›";flex:none;color:#a5cbd6;font:700 21px/1 system-ui}
+.mobile-beta.beta-light #readerSearchModal .discovery-hit{color:#213f49!important;border-left-color:#347b90!important}
+.mobile-beta.beta-light #readerSearchModal .discovery-hit::after{color:#497782}
+@media(max-width:749px){.mobile-beta #readerSearchModal .modal-content,.mobile-beta #sotwDiscoveryDetail .modal-content{width:calc(100vw - 12px)!important;height:calc(100% - 12px)!important;border-radius:12px}}
+
+/* Resource category labels are not individual resource rows. */
+.mobile-beta #readerSearchModal .sotw-search-expandable>summary{border-left-color:transparent!important}
+.mobile-beta.beta-light #readerSearchModal .sotw-search-expandable>summary{border-left-color:transparent!important}
+
+/* Search is the visual reference for resource headings in Verse Tools.
+   Category labels remain unaccented; only individual resource rows carry an accent. */
+.mobile-beta #studyBodyScroll .discovery-launch-label,
+.mobile-beta #studyBodyScroll .study-launch>strong{font:700 11px/1.4 system-ui!important;text-transform:uppercase;letter-spacing:.07em;color:#a9c5cf}
+.mobile-beta.beta-light #studyBodyScroll .discovery-launch-label,
+.mobile-beta.beta-light #studyBodyScroll .study-launch>strong{color:#587c87}
+.mobile-beta #studyBodyScroll .discovery-verse-topic,
+.mobile-beta #studyBodyScroll .shared-qa-row{border-bottom:1px solid #4b6670!important;padding:0 0 5px!important}
+.mobile-beta #studyBodyScroll .discovery-verse-topic>.discovery-topic-summary,
+.mobile-beta #studyBodyScroll .shared-qa-row>summary{display:flex!important;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;list-style:none;min-height:44px;border:0!important;border-left:3px solid #80c7d6!important;border-radius:0!important;background:transparent!important;padding:7px 3px 7px 8px!important;margin:2px 0 3px!important;color:#f1f9fb!important;font:750 19px/1.3 system-ui!important;letter-spacing:-.015em}
+.mobile-beta #studyBodyScroll :is(.discovery-verse-topic,.shared-qa-row)>summary::-webkit-details-marker{display:none}
+.mobile-beta #studyBodyScroll :is(.discovery-verse-topic,.shared-qa-row)>summary::after{content:"⌄"!important;flex:none;color:#a5cbd6;font:700 21px/1 system-ui}
+.mobile-beta #studyBodyScroll :is(.discovery-verse-topic,.shared-qa-row)[open]>summary::after{content:"⌃"!important}
+.mobile-beta.beta-light #studyBodyScroll :is(.discovery-verse-topic,.shared-qa-row)>summary{color:#213f49!important;border-left-color:#347b90!important}
+.mobile-beta.beta-light #studyBodyScroll :is(.discovery-verse-topic,.shared-qa-row)>summary::after{color:#497782}
+.mobile-beta.beta-light #studyBodyScroll :is(.discovery-verse-topic,.shared-qa-row){border-bottom-color:#b6cdd4!important}
+
+/* Shared interface heading typography, without changing Scripture text. */
+.mobile-beta #studyBodyScroll .discovery-launch-label,.mobile-beta #studyBodyScroll .study-launch>strong,.mobile-beta #studyBodyScroll #originalLanguageEntry>span:first-child,.mobile-beta #studyBodyScroll .asv-tool-heading{font:700 13px/1.4 system-ui!important;letter-spacing:.07em;text-transform:uppercase;color:#a9c5cf}
+.mobile-beta #studyBodyScroll #originalLanguageEntry>span:first-child{text-transform:none}
+.mobile-beta.beta-light #studyBodyScroll :is(.discovery-launch-label,.study-launch>strong,#originalLanguageEntry>span:first-child,.asv-tool-heading){color:#587c87}
+.mobile-beta #readerSearchModal .sotw-search-expandable>summary{font:700 13px/1.4 system-ui!important;letter-spacing:.07em;text-transform:uppercase;color:#a9c5cf}
+.mobile-beta.beta-light #readerSearchModal :is(.sotw-search-expandable)>summary{color:#587c87}
+
+/* Commentary and facsimile use the same resource hierarchy as Search.
+   Preserve the author viewer and verified original page controls. */
+.mobile-beta #studyOverlayBody .commentary-author-row{border-bottom:1px solid #4b6670;padding:0 0 5px;min-width:0}
+.mobile-beta #studyOverlayBody .available-author{display:flex!important;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;min-height:44px;border:0!important;border-left:3px solid #80c7d6!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:7px 3px 7px 8px!important;margin:2px 0 3px!important;color:#f1f9fb!important;font:750 19px/1.3 system-ui!important;letter-spacing:-.015em}
+.mobile-beta #studyOverlayBody .available-author>span{min-width:0;overflow-wrap:anywhere}
+.mobile-beta #studyOverlayBody .available-author small{font:400 12px/1.4 system-ui;color:#afc9d1;margin-left:auto}
+.mobile-beta #studyOverlayBody .available-author::after{content:"›";flex:none;color:#a5cbd6;font:700 21px/1 system-ui}
+.mobile-beta.beta-light #studyOverlayBody .commentary-author-row{border-color:#b6cdd4}
+.mobile-beta.beta-light #studyOverlayBody .available-author{color:#213f49!important;border-left-color:#347b90!important}
+.mobile-beta.beta-light #studyOverlayBody .available-author::after{color:#497782}
+.mobile-beta.beta-light #studyOverlayBody .available-author small{color:#54717a}
+.mobile-beta #studyBodyScroll #asvSourceEntry:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border:1px solid #405a65;border-radius:11px;background:#253b46;padding:9px 12px;margin:9px 0 13px;box-shadow:none}
+.mobile-beta.beta-light #studyBodyScroll #asvSourceEntry:not([hidden]){background:#f3f7f5;border-color:#b4cbcc}
+.mobile-beta.desktop-workspace #studyBodyScroll #asvSourceEntry:not([hidden]){background:transparent!important;border:0!important;border-bottom:1px solid #526b75!important;border-radius:0!important;padding:10px 4px!important;margin:0!important;min-height:46px!important}
+.mobile-beta.desktop-workspace.beta-light #studyBodyScroll #asvSourceEntry:not([hidden]){border-bottom-color:#b6cdd4!important}
+
+
+
+
+/* Word-by-Word: flat resource rows, existing separate lexical/dictionary actions. */
+.mobile-beta #studyOverlayBody .word-sequence-card{background:transparent!important;border:0!important;border-bottom:1px solid #4b6670!important;border-radius:0!important;box-shadow:none!important;margin:2px 0 3px!important;padding:0 0 5px!important;overflow:visible}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-main{box-sizing:border-box;min-height:44px;margin:0!important;padding:7px 3px 7px 8px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-atlas-head{border-left:3px solid #80c7d6;padding-left:8px;min-height:28px;align-items:center}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-atlas-head strong{font:750 19px/1.3 system-ui!important;letter-spacing:-.015em;color:#f1f9fb}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-atlas-head .lexical-strongs{margin-left:auto}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-main:not(:disabled) .word-atlas-head::after{content:"›";color:#a5cbd6;font:700 21px/1 system-ui;flex:none;margin-left:6px}
+.mobile-beta #studyOverlayBody .word-sequence-card.has-webster .word-sequence-main{padding-bottom:7px!important}
+.mobile-beta #studyOverlayBody .word-sequence-card.has-webster .word-sequence-dictionary{position:static!important;margin:0 0 0 auto!important;min-height:44px!important;padding:5px 8px!important}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card{background:transparent!important;border-bottom-color:#b6cdd4!important}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-atlas-head{border-left-color:#347b90}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-atlas-head strong{color:#213f49!important}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-sequence-main:not(:disabled) .word-atlas-head::after{color:#497782}
+.mobile-beta #studyBodyScroll #asvSourceEntry small{white-space:nowrap;flex-shrink:0}
+.mobile-beta #studyBodyScroll #asvSourceEntry .asv-tool-heading{min-width:0;letter-spacing:.035em}
+@media(max-width:360px){.mobile-beta #studyBodyScroll #asvSourceEntry .asv-tool-heading{font-size:12px!important;letter-spacing:0}}
+
+/* Clear only the selected lexical result; preserve the study overview. */
+.mobile-beta #studyWordDetail .lexical-quick-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mobile-beta #studyWordDetail .lexical-quick-heading h3{font:750 19px/1.3 system-ui;margin:0;min-width:0;border-left:3px solid #80c7d6;padding:7px 8px}
+.mobile-beta #studyWordDetail .lexical-quick-clear{min-height:44px;flex:none;border:0;background:transparent;color:inherit;font:650 12px/1.3 system-ui;cursor:pointer}
+.mobile-beta #studyWordDetail .language-detail:has(.lexical-quick-heading){background:transparent!important;border:0!important;border-radius:0!important;padding:0!important}
+.mobile-beta #studyOverlayBody .dictionary-entry{background:transparent!important;border:0!important;border-bottom:1px solid #4b6670!important;border-radius:0!important;box-shadow:none!important;margin:8px 0 12px;padding:0 0 12px!important}
+.mobile-beta #studyOverlayBody .dictionary-entry strong{font:700 13px/1.4 system-ui;letter-spacing:.07em;text-transform:uppercase;color:#a9c5cf}
+.mobile-beta #studyOverlayBody:has(.dictionary-entry) .word-summary-head{font:750 19px/1.3 system-ui!important;border-left:3px solid #80c7d6;padding:7px 8px;margin:2px 0 12px}
+.mobile-beta.beta-light #studyOverlayBody .dictionary-entry{color:#273d44;border-bottom-color:#b6cdd4!important}
+.mobile-beta.beta-light #studyOverlayBody .dictionary-entry strong{color:#587c87}
+.mobile-beta.beta-light #studyOverlayBody:has(.dictionary-entry) .word-summary-head,.mobile-beta.beta-light #studyWordDetail .lexical-quick-heading h3{border-left-color:#347b90;color:#213f49}
+
+/* Inline Strong's detail stays in the word sequence, not the study overview. */
+.mobile-beta #studyOverlayBody .atlas-inline-detail{background:transparent!important;border:0!important;border-radius:0!important;margin:4px 0 8px;padding:8px 8px 4px 18px!important}
+.mobile-beta #studyOverlayBody .atlas-inline-detail .lexical-quick-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mobile-beta #studyOverlayBody .atlas-inline-detail h3{font:750 17px/1.3 system-ui;margin:0}
+.mobile-beta #studyOverlayBody .atlas-inline-detail .lexical-quick-clear{border:0;background:transparent;color:inherit;min-height:44px;font:650 12px system-ui;cursor:pointer;flex:none}
+.mobile-beta #studyOverlayBody .word-sequence-main[aria-expanded=true] .word-atlas-head::after{content:"⌃"!important}
+.mobile-beta #studyOverlayBody .word-sequence-main[aria-expanded=false] .word-atlas-head::after{content:"⌄"!important}
+
+/* Strong's is a static short reference; Webster is the only word detail action. */
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-static{display:block!important;cursor:default!important;width:100%;color:inherit}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-static .word-atlas-text{width:100%;min-width:0}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-static .word-atlas-head{justify-content:flex-start;gap:6px;min-height:44px}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-static .word-atlas-head .lexical-strongs{margin-left:0;flex-shrink:0}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-static .word-atlas-head::after{content:none!important}
+.mobile-beta #studyOverlayBody .word-sequence-card.has-webster .word-atlas-head .word-sequence-dictionary{position:static!important;margin:0 0 0 auto!important;white-space:nowrap;flex-shrink:0;min-height:44px!important;padding:4px 2px!important}
+.mobile-beta #studyOverlayBody .dictionary-entry{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 12px!important;margin:8px 0 12px!important;border-bottom:1px solid #4b6670!important}
+.mobile-beta.beta-light #studyOverlayBody .dictionary-entry{background:transparent!important;border-bottom-color:#b6cdd4!important}
+
+/* Shared flat study presentation, both layouts and brands.
+   Keep Scripture preview, source classification, active controls and reading fonts. */
+.mobile-beta.study-open #studyBodyScroll .discovery-study,
+.mobile-beta.study-open #studyBodyScroll #modernCommentaryMenu{
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;
+}
+.mobile-beta.study-open #studyBodyScroll #originalLanguageEntry,
+.mobile-beta.study-open #studyBodyScroll .discovery-study>.discovery-launch,
+.mobile-beta.study-open #studyBodyScroll #modernCommentaryMenu .study-launch,
+.mobile-beta.study-open #studyBodyScroll #asvSourceEntry:not([hidden]){
+ background:transparent!important;border:0!important;border-bottom:1px solid #526b75!important;border-radius:0!important;box-shadow:none!important;color:inherit!important;padding:10px 4px!important;margin:0!important;min-height:46px!important;
+}
+.mobile-beta.study-open #studyBodyScroll .discovery-study .discovery-topic-summary,
+.mobile-beta.study-open #studyBodyScroll .discovery-study .discovery-verse-topic{
+ background:transparent!important;border-radius:0!important;box-shadow:none!important;
+}
+.mobile-beta.study-open #studyBodyScroll .discovery-study .discovery-verse-body:not([hidden]){padding:0 7px 9px}
+.mobile-beta .discovery-study-source,.mobile-beta .shared-qa-study-source{position:static!important;box-shadow:none!important}
+.mobile-beta.beta-light.study-open #studyBodyScroll #originalLanguageEntry,
+.mobile-beta.beta-light.study-open #studyBodyScroll .discovery-study>.discovery-launch,
+.mobile-beta.beta-light.study-open #studyBodyScroll #modernCommentaryMenu .study-launch,
+.mobile-beta.beta-light.study-open #studyBodyScroll #asvSourceEntry:not([hidden]){border-bottom-color:#b6cdd4!important;background:transparent!important}
+.mobile-beta #studyOverlayBody .voice,
+.mobile-beta.beta-light #studyOverlayBody .voice{
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0 0 12px!important;padding:0!important;
+}
+.mobile-beta #studyOverlayBody .voice .voice-title,.mobile-beta.beta-light #studyOverlayBody .voice .voice-title{
+ background:transparent!important;border:0!important;border-bottom:1px solid #526b75!important;border-radius:0!important;padding:7px 0 10px!important;margin:0!important;
+}
+.mobile-beta #studyOverlayBody .voice .voice-title strong{
+ font:750 19px/1.3 system-ui!important;letter-spacing:-.015em;border-left:3px solid #80c7d6;padding:5px 8px;
+}
+.mobile-beta #studyOverlayBody .voice .voice-body{padding:12px 0!important;background:transparent!important;border:0!important;border-radius:0!important}
+
+
+
+.mobile-beta #studyOverlayBody .scripture-passage-link{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:44px;padding:9px 4px!important;color:#bde2eb!important;text-decoration:underline;text-underline-offset:3px}
+.mobile-beta #studyOverlayBody .voice-body details{background:transparent!important;border:0!important;border-top:1px solid #4b6670!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important}
+.mobile-beta #studyOverlayBody .voice-body details>summary{min-height:44px;padding:8px 0;cursor:pointer}
+.mobile-beta.beta-light #studyOverlayBody .voice .voice-title,.mobile-beta.beta-light #studyOverlayBody .voice-body details{border-color:#b6cdd4!important}
+.mobile-beta.beta-light #studyOverlayBody .voice .voice-title strong{border-left-color:#347b90;color:#213f49!important}
+
+.mobile-beta.beta-light #studyOverlayBody .scripture-passage-link{color:#205a69!important}
+
+/* Flat return actions: keep each dismiss control adjacent to its own label. */
+.mobile-beta #sotwReturnGroup,.mobile-beta #sotwTrail{width:max-content!important;max-width:100%!important;flex:0 1 auto!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;gap:2px}
+.mobile-beta #sotwReturnToPassage,.mobile-beta #sotwTrailOpen{min-width:0!important;max-width:min(280px,70vw);padding:5px 2px!important;min-height:44px;flex:0 1 auto!important}
+.mobile-beta #sotwReturnDismiss,.mobile-beta #sotwTrailDismiss{border:0!important;background:transparent!important;min-width:40px;min-height:44px;padding:4px 8px!important;flex:none}
+.mobile-beta #studyOverlayBack,.mobile-beta .discovery-back-search{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#b8dce5!important;min-height:44px;padding:6px 4px!important;width:auto!important}
+.mobile-beta.beta-light #studyOverlayBack,.mobile-beta.beta-light .discovery-back-search{color:#205a69!important}
+
+
+
+/* Related Scripture: one divider per complete reference and rationale. */
+
+
+
+
+
+@media(max-width:749px){
+ .mobile-beta #sotwReturnGroup,.mobile-beta #sotwTrail{margin-top:0!important;margin-bottom:0!important;min-height:44px!important}
+ .mobile-beta #sotwReturnToPassage,.mobile-beta #sotwTrailOpen,.mobile-beta #sotwReturnDismiss,.mobile-beta #sotwTrailDismiss{min-height:44px!important;padding-block:0!important}
+}

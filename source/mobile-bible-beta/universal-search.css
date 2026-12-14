@@ -1,0 +1,155 @@
+/* Universal Search: compact, accessible Q&A cards for both branded readers. */
+.mobile-beta .universal-qa-section{display:grid;gap:10px;margin:9px 0 16px;min-width:0}
+.mobile-beta .universal-qa-heading{margin:7px 0 1px;font:700 13px/1.4 system-ui;color:#b5d8df}
+.mobile-beta .universal-qa-card{min-width:0;padding:12px;border:1px solid #536e77;border-radius:11px;background:#233840;color:#ecf4f6}
+.mobile-beta .universal-qa-top{display:flex;justify-content:space-between;align-items:center;gap:9px;font:650 11px/1.3 system-ui;color:#afc9d1}
+.mobile-beta .universal-qa-source{min-height:36px;padding:5px 8px;border:1px solid #617b83;border-radius:7px;background:transparent;color:#d4eef3;cursor:pointer;font:600 11px/1.3 system-ui}
+.mobile-beta .universal-qa-open{margin:9px 0 6px;padding:0;width:100%;display:block;text-align:left;border:none;background:transparent;color:inherit;font:650 15px/1.45 system-ui;cursor:pointer;min-height:28px}
+.mobile-beta .universal-qa-open:hover{text-decoration:underline}
+.mobile-beta .universal-qa-answer{margin:3px 0 9px;font:14px/1.55 system-ui;color:#d1e1e7;white-space:pre-wrap}
+.mobile-beta .universal-qa-ref{padding:7px 9px;width:auto;max-width:100%;border-radius:8px;border:1px solid #658b94;background:#294850;color:#e3f5f8;font:600 12px/1.5 system-ui;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.mobile-beta .universal-qa-status{font:13px/1.5 system-ui;margin:8px;color:#b6cad1}
+.mobile-beta .universal-qa-card button:focus-visible{outline:3px solid #dfa94f;outline-offset:3px}
+.mobile-beta .universal-qa-card button:disabled{opacity:.7;cursor:wait}
+.mobile-beta.beta-light .universal-qa-heading{color:#365b66}
+.mobile-beta.beta-light .universal-qa-card{background:#f0f6f5;color:#263d44;border-color:#adc5c5}
+.mobile-beta.beta-light .universal-qa-top{color:#4e6870}
+.mobile-beta.beta-light .universal-qa-source{color:#305963;border-color:#9bb5b7}
+.mobile-beta.beta-light .universal-qa-open{color:#233f49}
+.mobile-beta.beta-light .universal-qa-answer{color:#3d5861}
+.mobile-beta.beta-light .universal-qa-ref{background:#e3f0ee;color:#255464;border-color:#9dbdbb}
+
+/* The hamburger owns one structured source-information section. */
+.mobile-beta #readerMoreModal .more-sources-section{
+ margin-top:18px;padding-top:12px;border-top:1px solid #52646d;
+}
+.mobile-beta #readerMoreModal .more-sources-section>h3{
+ margin:0 0 11px;color:#b8dbe5;font:700 14px/1.4 system-ui;
+}
+.mobile-beta.beta-light #readerMoreModal .more-sources-section{border-color:#bbcdca}
+.mobile-beta.beta-light #readerMoreModal .more-sources-section>h3{color:#345963}
+
+
+/* Search-only eligible People & Places profiles, not a directory. */
+.mobile-beta .universal-name-section{display:grid;gap:10px;margin:9px 0 16px;min-width:0}
+.mobile-beta .universal-name-card .universal-name-title{font:700 16px/1.4 system-ui;margin:10px 0 7px;color:inherit}
+.mobile-beta .universal-name-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mobile-beta .universal-name-open{border:1px solid #6e9aa3;color:#ecf6f7;background:#35525b;border-radius:8px;min-height:36px;padding:8px 12px;cursor:pointer;font:650 12px system-ui}
+.mobile-beta .universal-name-detail{margin-top:13px;padding-top:12px;border-top:1px solid #52707a}
+.mobile-beta .universal-name-detail h5{margin:8px 0;font:700 13px/1.5 system-ui;color:#b8dbe5}
+.mobile-beta .universal-name-full-definition{font:13px/1.65 system-ui;color:#dbe9ed;white-space:pre-wrap;overflow-wrap:anywhere}
+.mobile-beta .universal-name-references{display:flex;gap:7px;flex-wrap:wrap}
+.mobile-beta .universal-name-related{margin-top:11px}
+.mobile-beta .universal-name-note{font:12px/1.5 system-ui;color:#b9cfd5}
+.mobile-beta .universal-name-question{display:block;width:100%;border:1px solid #587680;border-radius:8px;background:#2a424a;color:#e7f5f7;text-align:left;margin:7px 0;padding:10px;cursor:pointer;font:12px/1.55 system-ui}
+.mobile-beta .universal-name-status{margin:8px;font:13px/1.5 system-ui;color:#a9c8d1}
+.mobile-beta.beta-light .universal-name-open{background:#d7e9e5;color:#285160;border-color:#94b6b9}
+.mobile-beta.beta-light .universal-name-detail{border-color:#acc9c8}
+.mobile-beta.beta-light .universal-name-detail h5{color:#345963}
+.mobile-beta.beta-light .universal-name-full-definition{color:#34505b}
+.mobile-beta.beta-light .universal-name-note{color:#4a6a72}
+.mobile-beta.beta-light .universal-name-question{background:#e1efed;color:#2b535e;border-color:#a4c2c4}
+
+
+/* Result hierarchy: exact People & Places, published Q&A, then this chapter. */
+.mobile-beta .universal-qa-results{display:grid;gap:10px}
+.mobile-beta .universal-qa-question{font:700 15px/1.45 system-ui;margin:10px 0 8px;color:inherit;overflow-wrap:anywhere}
+.mobile-beta .universal-qa-answer-label{display:block;margin:6px 0;font:700 11px/1.5 system-ui;letter-spacing:.03em;text-transform:uppercase;color:#b8d7df}
+.mobile-beta .universal-qa-variants{margin-top:12px;border-top:1px solid #506d75;padding-top:10px}
+.mobile-beta .universal-qa-variants>summary{cursor:pointer;font:650 12px/1.5 system-ui;color:#c8e5ec}
+.mobile-beta .universal-qa-variant{margin:9px 0;padding:9px;border-radius:7px;border:1px solid #52727c}
+.mobile-beta .universal-qa-variant p{font:13px/1.5 system-ui;margin:0 0 8px}
+.mobile-beta .universal-qa-show-more{width:100%;margin:8px 0 13px;padding:11px 12px;border-radius:9px;border:1px solid #71939b;background:transparent;color:#d7edf1;font:650 13px/1.4 system-ui;cursor:pointer}
+.mobile-beta .reader-current-chapter-search{display:grid;gap:9px;margin-top:8px}
+.mobile-beta .reader-chapter-results{display:grid;gap:8px}
+.mobile-beta .reader-chapter-results [hidden]{display:none!important}
+.mobile-beta .universal-name-qa-detail{padding:10px 0;border-top:1px solid #4a6a74;margin:9px 0}
+.mobile-beta .universal-name-qa-detail>strong{display:block;font:650 13px/1.45 system-ui}
+.mobile-beta .universal-name-qa-detail .universal-qa-answer{margin:6px 0 10px}
+.mobile-beta .universal-name-card .universal-name-note{margin:7px 0}
+.mobile-beta #readerSearchModal .modal-content .modern-panel-desc{font-size:12px;line-height:1.45}
+.mobile-beta.beta-light .universal-qa-answer-label{color:#416d77}
+.mobile-beta.beta-light .universal-qa-variants{border-color:#b0c8c9}
+.mobile-beta.beta-light .universal-qa-variants>summary{color:#385f6a}
+.mobile-beta.beta-light .universal-qa-variant{border-color:#afc9c8}
+.mobile-beta.beta-light .universal-qa-show-more{color:#2b5964;border-color:#adc3c6}
+/* Search and modal-topic trails have one primary return. Inline Study Topics
+   offer two distinct destinations: original Scripture AND the exact Study Topic. */
+.mobile-beta #modernReaderHeader:has(#sotwTrail:not([hidden]):not([data-return-kind="study-topic"])) #sotwReturnToPassage{display:none!important}
+.mobile-beta .discovery-reference-entry{display:grid;gap:6px;margin:5px 0 9px}
+.mobile-beta .discovery-original-citation{font:12px/1.5 system-ui;color:#b4ced6}
+.mobile-beta.beta-light .discovery-original-citation{color:#486870}
+
+/* The citation sheet shows the reader-owned mark, never an unlicensed publisher logo. */
+.mobile-beta #readerMoreModal .reader-citation-identity{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:9px 11px;border:1px solid #4b636b;border-radius:10px}
+.mobile-beta #readerMoreModal .reader-citation-identity img{display:block;width:82px;max-height:54px;object-fit:contain;flex:none}
+.mobile-beta #readerMoreModal .reader-citation-identity span{font:12px/1.45 system-ui;color:#c1d7dc}
+.mobile-beta.beta-light #readerMoreModal .reader-citation-identity{border-color:#b3c8c7}
+.mobile-beta.beta-light #readerMoreModal .reader-citation-identity span{color:#365862}
+
+/* Shared study hierarchy: flat headings, inline Scripture, restrained separators. */
+.mobile-beta .sotw-search-topics-group,.mobile-beta .universal-qa-section{border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.mobile-beta .sotw-search-topics-group>.sotw-search-expandable,.mobile-beta .universal-qa-section>.sotw-search-expandable{border:0!important;background:transparent!important;padding:0!important}
+.mobile-beta .sotw-search-topics-group .discovery-hit{border:0!important;border-radius:0!important;border-bottom:1px solid #526b75!important;background:transparent!important;color:inherit!important;font:750 19px/1.3 system-ui!important;min-height:46px;padding:12px 8px 12px 12px!important;position:relative}
+/* Topic rows use the shared left border; do not draw a second accent. */
+.mobile-beta .sotw-search-topics-group .discovery-hit::before{content:none}
+.mobile-beta .sotw-search-topics-group .discovery-hit::after{content:"›";float:right;color:#a5cbd6}
+.mobile-beta .universal-qa-card.shared-qa-row{border:0!important;border-bottom:1px solid #526b75!important;border-radius:0!important;background:transparent!important;color:inherit!important;padding:0!important;box-shadow:none!important}
+.mobile-beta .shared-qa-row[hidden]{display:none!important}
+.mobile-beta .shared-qa-row>summary{cursor:pointer;font:750 17px/1.4 system-ui;margin:8px 0;padding:8px 6px 8px 10px;border-left:3px solid #80c7d6;min-height:44px}
+.mobile-beta .shared-qa-content{padding:0 6px 12px 12px}
+.mobile-beta .shared-qa-content .universal-qa-answer{font:400 16px/1.65 system-ui;color:inherit}
+.mobile-beta .shared-qa-content .universal-qa-ref{border:0;border-bottom:1px solid #526b75;border-radius:0;background:transparent;color:inherit;font:400 16px/1.4 system-ui;width:100%}
+.mobile-beta .shared-qa-content .universal-qa-variant{border:0;border-radius:0;padding:8px 0;border-bottom:1px solid #526b75}
+.mobile-beta .shared-qa-search-source{margin-top:auto}
+.mobile-beta .shared-qa-study-source:not([hidden])~.discovery-study-source{bottom:60px}
+.mobile-beta.beta-light .shared-qa-row>summary{border-left-color:#347b90}
+.mobile-beta.beta-light .shared-qa-row,.mobile-beta.beta-light .sotw-search-topics-group .discovery-hit{border-bottom-color:#b4cbcc!important}
+
+
+.mobile-beta #readerSearchModal .sotw-search-expandable>summary.discovery-search-label,
+.mobile-beta #readerSearchModal .sotw-search-expandable>summary.universal-qa-heading{font:700 13px/1.4 system-ui!important;text-transform:uppercase;letter-spacing:.07em;color:#a9c5cf;margin:12px 0 8px;padding:10px 4px!important;border:0;background:transparent}
+.mobile-beta #readerSearchModal .shared-qa-row>summary,
+.mobile-beta #sotwVerseQuestions .shared-qa-row>summary{font:750 19px/1.3 system-ui!important}
+
+
+
+
+
+
+.mobile-beta.beta-light #readerSearchModal .sotw-search-expandable>summary.discovery-search-label,
+.mobile-beta.beta-light #readerSearchModal .sotw-search-expandable>summary.universal-qa-heading{color:#587c87}
+
+
+
+
+/* Approved name profiles and author book headings share the flat study rows. */
+.mobile-beta #readerSearchModal .universal-name-section,
+.mobile-beta #readerSearchModal .universal-name-section>.sotw-search-expandable{border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:0}
+.mobile-beta #readerSearchModal .universal-name-card>summary.universal-name-title{font:750 19px/1.3 system-ui!important;margin:8px 0;padding:8px 6px 8px 10px}
+.mobile-beta #readerSearchModal .universal-name-definition{white-space:pre-wrap;overflow-wrap:anywhere}
+.mobile-beta #readerSearchModal .universal-name-related{margin:12px 0}
+.mobile-beta #readerSearchModal .universal-name-related>summary{font:650 16px/1.4 system-ui;cursor:pointer;padding:10px 0}
+.mobile-beta #readerSearchModal .universal-name-questions .shared-qa-row>summary{font:650 16px/1.4 system-ui!important}
+
+
+
+
+
+
+/* Keep commentary search return in the existing study header. */
+.mobile-beta #studyOverlayHeader{flex-wrap:wrap;gap:8px}
+
+
+
+.mobile-beta .universal-name-bullets{padding-left:1.35em;margin:8px 0 14px;font:400 16px/1.65 system-ui}
+.mobile-beta .universal-name-bullets li{margin:4px 0}
+
+
+
+/* Availability-gated verse questions and compact search-origin commentary navigation. */
+.mobile-beta #sotwVerseQuestions[hidden]{display:none!important}
+
+
+
+

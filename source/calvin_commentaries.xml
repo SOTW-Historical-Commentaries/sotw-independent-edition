@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ThML PUBLIC 
+    "-//CCEL/DTD Theological Markup Language//EN"
+    "http://www.ccel.org/dtd/ThML10.dtd">
+<!--
+<?xml-stylesheet type="text/xml"
+    href="http://www.ccel.org/ss/thml.html.xsl" ?>
+<?xml-stylesheet type="text/xsl"
+    href="http://www.ccel.org/ss/thml.html.xsl" ?>
+-->
+    
+<!-- Copyright Christian Classics Ethereal Library -->
+<ThML> 
+  <ThML.head> 
+
+	 <generalInfo>
+		<description>Calvin's Commentaries, complete.</description>
+		<firstPublished>1578</firstPublished>
+		<pubHistory>1847 (Calvin Society)</pubHistory>
+		<comments /> </generalInfo> 
+
+	 <printSourceInfo>
+		<published>Baker, 1996</published>
+	 </printSourceInfo> 
+
+	 <electronicEdInfo>
+		<publisherID>ccel</publisherID>
+		<authorID>calvin</authorID>
+		<bookID>commentaries</bookID>
+		<workID>commentaries</workID>
+		<bkgID>calvins_commentariesâ€”complete_(calvin)</bkgID>
+		<version>1.01</version>
+		<series />
+		<editorialComments>1.0 initial scanning created much American spelling. sg initial XML insertion, footnote reconciliation. 1.01 fj Thml/XML inserted for OLB verse commentary, Foreign Language XML inserted into footnote section. English Scripture Table text verified against the Authorized Version</editorialComments>
+		<revisionHistory>v0.99. Update for DTD 0.99. Main change: use DC record instead of MARC. Significant changes to the head section.v0.98. Update for DTD 0.98; delete some unneeded head elements; italicize Citation style</revisionHistory>
+		<status />
+
+		<DC>
+		  <DC.Title sub="Main">Calvin's Commentaries—Complete</DC.Title>
+		  <DC.Creator sub="Author" scheme="file-as">Calvin, John (1509-1564)</DC.Creator>
+		  <DC.Creator sub="Author" scheme="short-form">John Calvin</DC.Creator>
+		  <DC.Subject scheme="CCEL">All; Bible; </DC.Subject>
+		  <DC.Subject scheme="LCCN">BS485</DC.Subject>
+		  <DC.Subject scheme="lcsh1">The Bible</DC.Subject>
+    <DC.Subject scheme="lcsh2">Works about the Bible</DC.Subject>
+    <DC.Description />
+		  <DC.Publisher>Grand Rapids, MI: Christian Classics Ethereal Library</DC.Publisher>
+		  <DC.Publisher scheme="CCEL">CCEL</DC.Publisher>
+		  <DC.Contributor sub="Markup" scheme="CCEL">sg, fj</DC.Contributor>
+		  <DC.Date sub="Created" scheme="ISO8601">1999-11-10</DC.Date>
+		  <DC.Type>Text.Commentary</DC.Type>
+		  <DC.Format scheme="IMT">text/html</DC.Format>
+		  <DC.Language scheme="ISO639-3">eng</DC.Language>
+		  <DC.Identifier scheme="URL">/ccel/calvin/commentaries.html</DC.Identifier>
+		  <DC.Rights>Public Domain</DC.Rights>
+		</DC>
+		<comments /> 
+	</electronicEdInfo>
+
+	
+<style type="text/css">
+body	{ background:#FFF0E6; margin-left:0.5in; margin-right:0.5in }
+p.i1	{ margin-top:0pt; margin-bottom:0pt; margin-left:1em; text-indent:-1em }
+a	{ text-decoration:none; color:#0000B0 }
+.chaps	{ font-size:83% }
+</style>
+
+<style type="text/xcss">
+<selector element="body">
+  <property name="background" value="#FFF0E6" />
+  <property name="margin-left" value="0.5in" />
+  <property name="margin-right" value="0.5in" />
+</selector>
+<selector element="p" class="i1">
+  <property name="margin-top" value="0pt" />
+  <property name="margin-bottom" value="0pt" />
+  <property name="margin-left" value="1em" />
+  <property name="text-indent" value="-1em" />
+</selector>
+<selector element="a">
+  <property name="text-decoration" value="none" />
+  <property name="color" value="#0000B0" />
+</selector>
+<selector class="chaps">
+  <property name="font-size" value="83%" />
+</selector>
+</style>
+
+
+</ThML.head> 
+  <ThML.body>
+
+<div1 title="Title Page" progress="54.52%" prev="toc" next="toc" id="i">
+
+<center id="i-p0.1">
+<table id="i-p0.2">
+<tr id="i-p0.3">
+<td width="30%" id="i-p0.4"><a href="pix/calinfo.htm" id="i-p0.5">
+<img alt="John Calvin" src="/ccel/calvin/commentaries/files/calvin.gif" border="0" height="120" id="i-p0.6" /></a></td>
+<td width="70%" align="center" id="i-p0.7">
+<h1 id="i-p0.8">Calvin's Commentaries</h1>
+<h3 id="i-p0.9">Complete</h3>
+<p class="chaps" id="i-p1">From the <i>Calvin Translation Society</i> edition</p>
+</td>
+</tr>
+</table>
+</center>
+<hr style="width:80%" />
+
+<center id="i-p1.2">
+<table id="i-p1.3">
+<tr id="i-p1.4"><td valign="top" width="47%" id="i-p1.5">
+<p class="i1" id="i-p2">Genesis 
+<span class="chaps" id="i-p2.1">
+	<a href="/ccel/calvin/calcom01.html" id="i-p2.2">1-23</a>,
+	<a href="/ccel/calvin/calcom02.html" id="i-p2.3">24-50</a>
+</span></p>
+<p class="i1" id="i-p3">Harmony of the Law:
+<span class="chaps" id="i-p3.1">
+	<a href="/ccel/calvin/calcom03.html" id="i-p3.2">Vol 1</a>,
+	<a href="/ccel/calvin/calcom04.html" id="i-p3.3">Vol 2</a>,
+	<a href="/ccel/calvin/calcom05.html" id="i-p3.4">Vol 3</a>,
+	<a href="/ccel/calvin/calcom06.html" id="i-p3.5">Vol 4</a>
+</span></p>
+<p class="i1" id="i-p4"><a href="/ccel/calvin/calcom07.html" id="i-p4.1">Joshua</a></p>
+<p class="i1" id="i-p5">Psalms:
+<span class="chaps" id="i-p5.1">
+	<a href="/ccel/calvin/calcom08.html" id="i-p5.2">1-35</a>,
+	<a href="/ccel/calvin/calcom09.html" id="i-p5.3">36-66</a>,
+	<a href="/ccel/calvin/calcom10.html" id="i-p5.4">67-92</a>,
+	<a href="/ccel/calvin/calcom11.html" id="i-p5.5">93-119</a>,
+	<a href="/ccel/calvin/calcom12.html" id="i-p5.6">119-150</a>
+</span></p>
+<p class="i1" id="i-p6">Isaiah:
+<span class="chaps" id="i-p6.1">
+	<a href="/ccel/calvin/calcom13.html" id="i-p6.2">1-16</a>,
+	<a href="/ccel/calvin/calcom14.html" id="i-p6.3">17-32</a>,
+	<a href="/ccel/calvin/calcom15.html" id="i-p6.4">33-48</a>,
+	<a href="/ccel/calvin/calcom16.html" id="i-p6.5">49-66</a>
+</span></p>
+<p class="i1" id="i-p7">Jeremiah-Lamentations:
+<span class="chaps" id="i-p7.1">
+	<a href="/ccel/calvin/calcom17.html" id="i-p7.2">1-9</a>,
+	<a href="/ccel/calvin/calcom18.html" id="i-p7.3">10-19</a>,
+	<a href="/ccel/calvin/calcom19.html" id="i-p7.4">20-29</a>,
+	<a href="/ccel/calvin/calcom20.html" id="i-p7.5">30-47</a>,
+	<a href="/ccel/calvin/calcom21.html" id="i-p7.6">48-52</a>
+</span></p>
+<p class="i1" id="i-p8">Ezekiel:
+<span class="chaps" id="i-p8.1">
+<a href="/ccel/calvin/calcom22.html" id="i-p8.2">1-12</a>,
+<a href="/ccel/calvin/calcom23.html" id="i-p8.3">13-20</a>
+</span></p>
+<p class="i1" id="i-p9">Daniel:
+<span class="chaps" id="i-p9.1">
+	<a href="/ccel/calvin/calcom24.html" id="i-p9.2">1-6</a>,
+	<a href="/ccel/calvin/calcom25.html" id="i-p9.3">7-12</a>
+</span></p>
+<p class="i1" id="i-p10"><a href="/ccel/calvin/calcom26.html" id="i-p10.1">Hosea</a></p>
+<p class="i1" id="i-p11"><a href="/ccel/calvin/calcom27.html" id="i-p11.1">Joel-Amos-Obadiah</a></p>
+<p class="i1" id="i-p12"><a href="/ccel/calvin/calcom28.html" id="i-p12.1">Jonah-Micah-Nahum</a></p>
+<p class="i1" id="i-p13"><a href="/ccel/calvin/calcom29.html" id="i-p13.1">Habakkuk-Zephaniah-Haggai</a></p>
+<p class="i1" id="i-p14"><a href="/ccel/calvin/calcom30.html" id="i-p14.1">Zechariah-Malachi</a></p></td>
+<td width="6%" id="i-p14.2" />
+<td valign="top" width="47%" id="i-p14.3">
+<p class="i1" id="i-p15">Harmony of the Gospels:
+<span class="chaps" id="i-p15.1">
+	<a href="/ccel/calvin/calcom31.html" id="i-p15.2">Vol 1</a>,
+	<a href="/ccel/calvin/calcom32.html" id="i-p15.3">Vol 2</a>,
+	<a href="/ccel/calvin/calcom33.html" id="i-p15.4">Vol 3</a>
+</span></p>
+<p class="i1" id="i-p16">John:
+<span class="chaps" id="i-p16.1">
+	<a href="/ccel/calvin/calcom34.html" id="i-p16.2">1-11</a>,
+	<a href="/ccel/calvin/calcom35.html" id="i-p16.3">12-21</a>
+</span></p>
+<p class="i1" id="i-p17">Acts:
+<span class="chaps" id="i-p17.1">
+	<a href="/ccel/calvin/calcom36.html" id="i-p17.2">1-13</a>,
+	<a href="/ccel/calvin/calcom37.html" id="i-p17.3">14-28</a>
+</span></p>
+<p class="i1" id="i-p18"><a href="/ccel/calvin/calcom38.html" id="i-p18.1">Romans</a></p>
+<p class="i1" id="i-p19">Corinthians: 
+<span class="chaps" id="i-p19.1">
+	<a href="/ccel/calvin/calcom39.html" id="i-p19.2">1 Cor. 1-14</a>,
+	<a href="/ccel/calvin/calcom40.html" id="i-p19.4">1 Cor. 15-16, 2 Cor.</a>
+</span></p>
+<p class="i1" id="i-p20"><a href="/ccel/calvin/calcom41.html" id="i-p20.1">Galatians-Ephesians</a></p>
+<p class="i1" id="i-p21"><a href="/ccel/calvin/calcom42.html" id="i-p21.1">Philippians-Colossians-Thessalonians</a></p>
+<p class="i1" id="i-p22"><a href="/ccel/calvin/calcom43.html" id="i-p22.1">Timothy, Titus, Philemon</a></p>
+<p class="i1" id="i-p23"><a href="/ccel/calvin/calcom44.html" id="i-p23.1">Hebrews</a></p>
+<p class="i1" id="i-p24"><a href="/ccel/calvin/calcom45.html" id="i-p24.1">Catholic Epistles</a></p>
+</td></tr></table>
+</center>
+<hr style="width:80%" />
+<p id="i-p25">
+These electronic texts of Calvin's Commentaries were prepared through
+the labor of volunteers for the OnLine Bible project and the
+Christian Classics Ethereal Library
+in conjunction with the good folks at
+<a href="http://www.ageslibrary.com/" id="i-p25.1">Ages Software</a>. Much work in
+programming and editing was done by Skip Gaede.</p>
+
+</div1>
+</ThML.body>
+</ThML>

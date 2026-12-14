@@ -1,0 +1,867 @@
+/* v0.9: keep passage study focused and put Commentary within the study flow. */
+.mobile-beta.study-open #modernCommentaryMenu{
+ flex:0 0 auto!important;
+ order:0!important;
+ margin:1px 0 13px!important;
+ padding:0!important;
+ border:0!important;
+ background:transparent!important;
+ position:relative!important;
+ z-index:102!important;
+}
+.mobile-beta.study-open #modernCommentaryMenu .study-launch{
+ min-height:45px!important;
+ background:#253a43;
+}
+.mobile-beta.study-open #modernStudyVerse{
+ margin-top:2px!important;
+}
+.mobile-beta.study-open #studyHeading{
+ font:650 15px/1.45 Georgia,serif!important;
+ letter-spacing:.01em;
+ color:#b9d8df!important;
+}
+.mobile-beta #originalLanguageEntry[hidden]{display:none!important}
+.mobile-beta #originalLanguageEntry{
+ display:flex;flex:0 0 auto;justify-content:space-between;align-items:center;gap:9px;
+ width:100%;min-height:45px;margin:0 0 11px;padding:10px 12px;
+ border:1px solid #45606b;background:#263943;color:#dcecf1;
+ border-radius:10px;font:650 13px system-ui;text-align:left;
+}
+.mobile-beta #originalLanguageEntry small{font:12px system-ui;color:#b2cbd4}
+.mobile-beta .language-choice{
+ width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;
+ text-align:left;padding:12px;margin:0 0 8px;border-radius:10px;
+ border:1px solid #425b66;background:#253944;color:#e6edf2;
+}
+.mobile-beta .language-choice strong{font:18px/1.3 Georgia,serif}
+.mobile-beta .language-choice span{font:12px/1.4 system-ui;color:#c0d3da}
+.mobile-beta .language-choice .lexical-strongs{font-weight:600;color:#a5c2ca}
+.mobile-beta .language-detail{border:1px solid #496774;border-radius:12px;background:#223842;padding:16px;line-height:1.7}
+.mobile-beta .language-detail h3{font:600 23px Georgia,serif;color:#eff7f9;margin:0 0 6px}
+.mobile-beta .language-detail .morphology{font:13px/1.55 system-ui;color:#b7d0d9;margin:10px 0}
+.mobile-beta .language-detail .definition{font:15px/1.65 system-ui;color:#edf4f6;white-space:pre-wrap}
+.mobile-beta .language-detail .word-expand{margin-top:12px}
+.mobile-beta #studyOverlay{inset:76px 0 0!important}
+.mobile-beta.beta-light #originalLanguageEntry,
+.mobile-beta.beta-light .language-choice{
+ background:#e7f1f0;color:#29434c;border-color:#b1c9cc
+}
+.mobile-beta.beta-light #originalLanguageEntry small,
+.mobile-beta.beta-light .language-choice span{color:#506d77}
+.mobile-beta.beta-light .language-detail{background:#fff;color:#29404a;border-color:#bdd3d5}
+.mobile-beta.beta-light .language-detail h3,
+.mobile-beta.beta-light .language-detail .definition{color:#263e48}
+.mobile-beta.beta-light .language-detail .morphology{color:#516f79}
+
+
+/* v0.10: ordered study flow, one scrollable region, commentary after word tools */
+.mobile-beta.study-open #studyBodyScroll{
+ display:block!important;
+ flex:1 1 auto!important;
+ min-height:0!important;
+ width:100%!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ padding:4px 1px max(30px,env(safe-area-inset-bottom))!important;
+ overscroll-behavior-y:contain;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+}
+.mobile-beta.study-open #studyBodyScroll #studyHeading{
+ margin:0 0 11px!important;
+}
+.mobile-beta.study-open #studyBodyScroll #doctrineTags{
+ margin:0 0 13px!important;
+}
+.mobile-beta.study-open #studyBodyScroll #modernStudyVerse{
+ flex:none!important;
+ max-height:none!important;
+ height:auto!important;
+ overflow:visible!important;
+ margin:0 0 12px!important;
+}
+.mobile-beta.study-open #studyBodyScroll #studyWordDetail{
+ flex:none!important;
+ max-height:none!important;
+ overflow:visible!important;
+ margin:0 0 12px!important;
+}
+.mobile-beta.study-open #studyBodyScroll #originalLanguageEntry,
+.mobile-beta.study-open #studyBodyScroll #asvSourceEntry{
+ margin:0 0 11px!important;
+}
+.mobile-beta.study-open #studyBodyScroll #modernCommentaryMenu{
+ position:static!important;
+ margin:14px 0 5px!important;
+ padding:14px 0 0!important;
+ border-top:1px solid #415963!important;
+ background:transparent!important;
+}
+.mobile-beta.study-open #studyBodyScroll #modernCommentaryMenu .study-launch{
+ min-height:47px!important;
+}
+.mobile-beta.beta-light.study-open #studyBodyScroll #modernCommentaryMenu{
+ border-color:#becfd1!important;
+}
+
+
+/* v0.12: whole-verse study atlas + restrained word cues + readable light theme */
+.mobile-beta #modernStudyVerse button.webster-word,
+.mobile-beta #studyBodyScroll #modernStudyVerse button.webster-word{
+ text-decoration:none!important;
+ box-shadow:none!important;
+ border-bottom:0!important;
+ background:transparent!important;
+ color:inherit!important;
+}
+.mobile-beta #modernStudyVerse button.webster-word.is-open{
+ background:rgba(106,168,185,.22)!important;
+}
+.mobile-beta #studyOverlayBody .language-choice{
+ align-items:flex-start;
+ margin-bottom:9px;
+ padding:12px 14px;
+}
+.mobile-beta #studyOverlayBody .word-atlas-text{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.mobile-beta #studyOverlayBody .word-atlas-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mobile-beta #studyOverlayBody .word-atlas-head strong{font:600 18px Georgia,serif;overflow-wrap:anywhere}
+.mobile-beta #studyOverlayBody .word-atlas-text>span{font:12px/1.4 system-ui;color:#c5d9df}
+.mobile-beta #studyOverlayBody .word-atlas-text .word-atlas-grammar{font-weight:650;color:#9fc9d4}
+.mobile-beta #studyOverlayBody .word-atlas-text .word-atlas-short{
+ font:14px/1.55 Georgia,serif;color:#edf1f2;display:-webkit-box;
+ -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.mobile-beta.beta-light.study-open #studyBodyScroll #studyHeading{
+ color:#284d5a!important;
+}
+.mobile-beta.beta-light.study-open #studyBodyScroll #modernCommentaryMenu .study-launch{
+ background:#e2eeed!important;color:#25444e!important;border-color:#a2bdc3!important;
+}
+.mobile-beta.beta-light.study-open #studyBodyScroll #modernCommentaryMenu .study-launch small{
+ color:#4e7079!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .language-choice{background:#f1f6f4;color:#26414b}
+.mobile-beta.beta-light #studyOverlayBody .word-atlas-text>span{color:#4a6972}
+.mobile-beta.beta-light #studyOverlayBody .word-atlas-text .word-atlas-grammar{color:#305e6a}
+.mobile-beta.beta-light #studyOverlayBody .word-atlas-text .word-atlas-short{color:#2a4550}
+
+
+.mobile-beta #studyOverlayBody .word-atlas-text .word-atlas-original{
+ font:15px/1.45 Georgia,serif;color:#d9e9ec;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-atlas-text .word-atlas-original{color:#274a56}
+
+/* v0.13: Palatino reading experiment; fall back to Georgia where unavailable. */
+.mobile-beta #verses .reader-paragraph,
+.mobile-beta #verses .reader-verse,
+.mobile-beta #modernStudyVerse,
+.mobile-beta #studyOverlayBody .word-sequence-verse,
+.mobile-beta #studyOverlayBody .word-sequence-plain,
+.mobile-beta #studyOverlayBody .word-atlas-head strong,
+.mobile-beta .voice-body .copy,
+.mobile-beta .voice-body .preview,
+.mobile-beta #studyOverlayBody .word-atlas-short,
+.mobile-beta #studyWordDetail .word-summary-short{
+ font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif!important;
+}
+/* A separate square turned onto its corner, not a gemstone icon. */
+
+
+
+
+
+/* Whole-verse Word-by-Word: readable English in order, then source-only rows. */
+.mobile-beta #studyOverlayBody .word-sequence-nav{
+ display:flex;align-items:center;justify-content:space-between;gap:9px;
+ margin:0 0 12px;padding:0 2px;color:#e0ebee;
+ font:600 13px system-ui;
+}
+.mobile-beta #studyOverlayBody .word-sequence-nav button{
+ display:inline-flex;align-items:center;justify-content:center;
+ border:1px solid #526d77;border-radius:9px;
+ width:44px;height:40px;background:#253c46;color:#eaf2f4;
+ font:normal 28px/1 Georgia,serif;cursor:pointer;
+}
+.mobile-beta #studyOverlayBody .word-sequence-nav button:disabled{opacity:.3;cursor:default}
+.mobile-beta #studyOverlayBody .word-sequence-verse{
+ border:1px solid #49636b;border-radius:11px;background:#233741;
+ margin:0 0 15px;padding:14px 15px;font-size:18px;line-height:1.73;
+ color:#eff5f5;white-space:pre-wrap;
+}
+.mobile-beta #studyOverlayBody .word-sequence-caption{
+ margin:16px 0 9px;color:#add1d8;
+ text-transform:none;font:650 13px/1.35 system-ui;
+}
+.mobile-beta #studyOverlayBody .word-sequence-list{display:flex;flex-direction:column;gap:5px}
+.mobile-beta #studyOverlayBody .word-sequence-plain{
+ display:flex;align-items:baseline;gap:12px;min-height:33px;
+ padding:5px 5px 4px 12px;font-size:16px;line-height:1.45;
+ color:#d4e2e6;
+}
+.mobile-beta #studyOverlayBody .word-sequence-rule{
+ height:1px;background:#4e6970;flex:1;min-width:14px;
+ align-self:center;opacity:.65;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card{
+ margin:5px 0!important;padding:11px 13px!important;
+}
+.mobile-beta #studyOverlayBody .word-sequence-note{
+ margin:0 0 12px;font:12px/1.6 system-ui;color:#a9c4cc;
+}
+.mobile-beta #studyOverlayBody .word-sequence-nav:last-child{
+ border-top:1px solid #415c65;padding-top:14px;margin-top:18px;
+}
+/* Gentle light mode for the same two reading paths. */
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-verse{
+ background:#fff;color:#293e46;border-color:#c5d6d7;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-plain{color:#2e4851}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-rule{background:#bad0d3}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-caption{color:#3c6470}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-note{color:#54717a}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-nav{color:#304c55}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-nav button{
+ background:#e9f3f1;border-color:#b9ced0;color:#254e59;
+}
+
+/* v0.13.1: optional dictionary action belongs inside each source-word card. */
+.mobile-beta #studyOverlayBody .word-sequence-card{
+ margin:5px 0!important;padding:0!important;
+ border:1px solid #425b66;border-radius:10px;background:#253944;
+ overflow:hidden;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-main{
+ width:100%;min-height:48px;
+ margin:0!important;padding:11px 13px!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;
+ display:flex;align-items:flex-start;text-align:left;
+ cursor:pointer;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-main:focus-visible,
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary:focus-visible{
+ outline:2px solid #a1d3dc;outline-offset:-3px;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary{
+ display:block;width:100%;min-height:39px;
+ margin:0;padding:9px 13px;
+ border:0;border-top:1px solid #47636d;
+ background:#293f49;color:#c3e3e9;
+ text-align:left;font:600 12px/1.45 system-ui;
+ cursor:pointer;touch-action:manipulation;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary:active{
+ background:#355662;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card{
+ background:#f1f6f4;border-color:#b8cfd0;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-sequence-main{
+ background:transparent!important;color:#29444d!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-sequence-dictionary{
+ background:#e9f2f0;color:#285865;border-top-color:#bfd3d5;
+}
+/* Make marker purpose unmistakable without adding a legend. */
+
+
+/* v0.14: M PLUS 1p trial for navigation and study UI, NOT reading prose.
+   Google Fonts loads with font-display:swap; offline/system fallback remains. */
+.mobile-beta #modernReaderHeader,
+.mobile-beta #modernReaderHeader button,
+.mobile-beta #readerNavModal,
+.mobile-beta #readerNavModal button,
+.mobile-beta #readerNavModal select,
+.mobile-beta #readerEditionModal,
+.mobile-beta #readerEditionModal button,
+.mobile-beta.study-open #studyClose,
+.mobile-beta.study-open #studyHeading,
+.mobile-beta.study-open #studyOverlayHeader,
+.mobile-beta.study-open #studyOverlayBack,
+.mobile-beta.study-open #studyOverlayTitle,
+.mobile-beta.study-open #originalLanguageEntry,
+.mobile-beta.study-open #modernCommentaryMenu,
+.mobile-beta.study-open #modernCommentaryMenu button,
+.mobile-beta.study-open #studyOverlayBody .available-author,
+.mobile-beta.study-open #studyOverlayBody .word-sequence-nav,
+.mobile-beta.study-open #studyOverlayBody .word-sequence-caption,
+.mobile-beta.study-open #studyOverlayBody .word-atlas-head,
+.mobile-beta.study-open #studyOverlayBody .lexical-strongs,
+.mobile-beta.study-open #studyOverlayBody .word-atlas-grammar,
+.mobile-beta.study-open #studyOverlayBody .word-sequence-dictionary{
+ font-family:"M PLUS 1p",system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+
+.mobile-beta #studyOverlayBody .word-atlas-head strong{
+ font-family:"M PLUS 1p",system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+
+
+
+
+
+/* v0.14 compact Webster action: same position, no heavy footer bar/divider.
+   Right aligned, with a comfortably tappable transparent 36px hit area. */
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary{
+ display:flex!important;align-items:center;justify-content:center;
+ width:max-content!important;max-width:calc(100% - 14px);
+ min-height:36px!important;
+ margin:0 6px 3px auto!important;padding:5px 9px!important;
+ border:0!important;border-radius:7px!important;
+ background:transparent!important;color:#b8dce5!important;
+ font-size:11px!important;font-weight:600;
+ text-align:right!important;line-height:1.3!important;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary:active,
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary:hover{
+ background:rgba(120,186,197,.13)!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-sequence-dictionary{
+ background:transparent!important;color:#386f7c!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-sequence-dictionary:active{
+ background:rgba(64,133,148,.10)!important;
+}
+
+/* v0.15: make system Palatino the explicit reading trial, with the owner's
+   preferred M PLUS 1p as the fallback when Palatino is not installed.
+   We do NOT distribute proprietary Palatino font files. */
+.mobile-beta #verses .reader-paragraph,
+.mobile-beta #verses .reader-verse,
+.mobile-beta #modernStudyVerse,
+.mobile-beta #studyOverlayBody .word-sequence-verse,
+.mobile-beta #studyOverlayBody .word-sequence-plain,
+.mobile-beta .voice-body .copy,
+.mobile-beta .voice-body .preview,
+.mobile-beta #studyOverlayBody .word-atlas-short,
+.mobile-beta #studyWordDetail .word-summary-short,
+.mobile-beta #studyOverlayBody .word-atlas-original{
+ font-family:"Palatino","Palatino Linotype","Book Antiqua","M PLUS 1p",Georgia,serif!important;
+}
+.mobile-beta #verses .reader-paragraph{
+ font-size:clamp(19px,4.85vw,22px);
+ letter-spacing:0;
+ line-height:1.78;
+}
+.mobile-beta .voice-body .copy,.mobile-beta .voice-body .preview{
+ font-size:17px;line-height:1.78;
+}
+.mobile-beta #studyOverlayBody .word-atlas-text>span:not(.word-atlas-short):not(.word-atlas-original){
+ font-size:13px;line-height:1.5;
+}
+.mobile-beta #studyOverlayBody .word-atlas-text .word-atlas-original{
+ font-size:16px;line-height:1.47;
+}
+.mobile-beta #studyOverlayBody .word-atlas-text .word-atlas-short{
+ font-size:15px;line-height:1.6;
+}
+.mobile-beta #studyOverlayBody .lexical-strongs,
+.mobile-beta #studyOverlayBody .word-atlas-grammar{
+ font-size:13px!important;line-height:1.5;
+}
+.mobile-beta #studyOverlayBody .word-sequence-plain{
+ font-size:17px;line-height:1.55;
+}
+.mobile-beta #studyOverlayBody .word-sequence-verse{font-size:19px;line-height:1.8}
+.mobile-beta #studyOverlayBody .available-author{font-size:14px}
+.mobile-beta #studyOverlayTitle{font-size:16px}
+
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary{
+ font-size:10px!important;font-weight:500!important;
+ letter-spacing:0!important;min-height:36px!important;
+ color:#aacbd3!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-sequence-dictionary{
+ color:#426f78!important;
+}
+
+/* v0.15.1: tighten the visible Webster footer, retain its existing tap size. */
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-main{
+ padding-bottom:7px!important;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card .word-sequence-dictionary{
+ min-height:36px!important;
+ margin:-3px 4px 0 auto!important;
+ padding:2px 6px!important;
+ line-height:1.2!important;
+}
+
+/* v0.15.2 owner choice: the 'when' card heading uses M PLUS 1p, weight 600.
+   Standardize English BIBLE text on the same family at a comfortable 500
+   reading weight. Keep original-language script and historical commentary
+   typography separately scoped; do not package any font files. */
+.mobile-beta #verses .reader-paragraph,
+.mobile-beta #verses .reader-verse,
+.mobile-beta #modernStudyVerse,
+.mobile-beta #studyOverlayBody .word-sequence-verse,
+.mobile-beta #studyOverlayBody .word-sequence-plain{
+ font-family:"M PLUS 1p",system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+/* Owner screenshot comparison: main Bible should look optically lighter
+   than Verse Tools. Both were already 400 Regular, so use the actual M PLUS
+   1p Light 300 face here, leaving Verse Tools at its existing Regular 400.
+   Keep sizes, line-height, original-language forms and commentary unchanged. */
+.mobile-beta #verses .reader-paragraph{
+ font-weight:300!important;
+ /* M PLUS 1p is a static 300/400 family. Add a very small Safari ink stroke
+    for an optical step toward 330 without changing size, spacing or metrics. */
+ -webkit-text-stroke:0.23px currentColor;
+}
+.mobile-beta #studyOverlayBody .word-sequence-verse{
+ font-weight:500!important;
+}
+/* Earlier fixes only adjusted margins while Webster remained a separate
+   36px row. Overlay its 36px clickable rectangle into the existing main-card
+   bottom reserve, bringing its visible label up beside the definition. */
+.mobile-beta #studyOverlayBody .word-sequence-card.has-webster{
+ position:relative;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card.has-webster .word-sequence-main{
+ padding-bottom:28px!important;
+}
+.mobile-beta #studyOverlayBody .word-sequence-card.has-webster .word-sequence-dictionary{
+ position:absolute!important;
+ bottom:1px!important;right:4px!important;
+ min-height:36px!important;
+ margin:0!important;
+ padding:2px 6px!important;
+ background:transparent!important;
+}
+/* When there is no real Webster headword, leave the original compact card.
+   No invisible footer or dictionary target is invented. */
+.mobile-beta #studyOverlayBody .word-sequence-card:not(.has-webster) .word-sequence-main{
+ padding-bottom:11px!important;
+}
+
+
+.mobile-beta .voice-body .copy,
+.mobile-beta .voice-body .preview{
+ font-family:"Literata",Georgia,serif!important;
+ font-weight:400!important;
+}
+
+/* v0.15.7 soft-light: lower the light theme's glare and separate its layers.
+   Scoped to beta-light only. No dark-mode, text-size or source changes.
+   Dark body text vs soft canvas ~10:1; labels and buttons exceed 4.5:1. */
+.mobile-beta.beta-light{
+ background:#dce3df!important;
+ color:#1f343c!important;
+}
+.mobile-beta.beta-light #modernReaderHeader{
+ background:#cad8d2!important;
+ border-bottom-color:#8fa8a8!important;
+}
+.mobile-beta.beta-light #verses .reader-paragraph{color:#1f343c!important}
+.mobile-beta.beta-light #readerEdition{
+ background:#c9dad6!important;color:#23424c!important;border-color:#86a5a9!important;
+}
+/* Full-screen study, verse tools and modal backgrounds should be distinct
+   from their text cards, never all near pure white. */
+.mobile-beta.beta-light #studyOverlay,
+.mobile-beta.beta-light.study-open section[aria-label="Commentary comparison"]{
+ background:#dce4e0!important;
+ color:#1f343c!important;
+ border-color:#8fa8a8!important;
+}
+.mobile-beta.beta-light #studyOverlayHeader,
+.mobile-beta.beta-light.study-open section[aria-label="Commentary comparison"] .tools{
+ background:#cad8d2!important;
+ border-bottom-color:#91aaa8!important;
+}
+.mobile-beta.beta-light #studyOverlayBody,
+.mobile-beta.beta-light #studyBodyScroll{
+ color:#1f343c!important;
+}
+.mobile-beta.beta-light #studyOverlayTitle,
+.mobile-beta.beta-light #studyHeading,
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-nav{
+ color:#23434d!important;
+}
+.mobile-beta.beta-light #studyClose{
+ background:#295461!important;
+ border-color:#295461!important;
+ color:#f7fbfa!important;
+}
+.mobile-beta.beta-light #studyOverlayBack{
+ background:#cadbd7!important;
+ border-color:#8fa8a8!important;
+ color:#1f343c!important;
+}
+/* In light mode the verse, commentary and word cards get a slightly lifted
+   (not white) surface, visible cool-grey edge, and genuinely dark text. */
+.mobile-beta.beta-light #modernStudyVerse,
+.mobile-beta.beta-light #studyWordDetail,
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-verse,
+.mobile-beta.beta-light #studyOverlayBody .voice{
+ background:#e9efeb!important;
+ border-color:#90aaa8!important;
+ color:#1f343c!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .voice-title{
+ background:#d4e1dc!important;
+ border-bottom-color:#90aaa8!important;
+}
+.mobile-beta.beta-light .voice-title strong,
+.mobile-beta.beta-light #studyOverlayBody .voice-body .copy,
+.mobile-beta.beta-light #studyOverlayBody .voice-body .preview,
+.mobile-beta.beta-light #studyOverlayBody .voice-body h4,
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-verse{
+ color:#1f343c!important;
+}
+.mobile-beta.beta-light .source-chip{
+ background:#bdd5cd!important;color:#214a46!important;
+}
+.mobile-beta.beta-light #doctrineTags{
+ background:#d4e3df!important;
+ border-color:#8ea9a8!important;
+ color:#23434c!important;
+}
+.mobile-beta.beta-light #doctrineTags .doctrine-primary{
+ background:#bdd7d3!important;
+ color:#17434d!important;
+ border-color:#78a2a6!important;
+}
+.mobile-beta.beta-light #doctrineTags .doctrine-caption,
+.mobile-beta.beta-light #doctrineTags .doctrine-formal,
+.mobile-beta.beta-light #doctrineTags .doctrine-aliases,
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-caption,
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-note,
+.mobile-beta.beta-light #studyOverlayBody .voice-body .meta{
+ color:#3e5c64!important;
+}
+/* Stronger cues, without treating Webster-only words as original links. */
+.mobile-beta.beta-light #modernStudyVerse .word-target{
+ background:#c5dddc!important;
+ border-bottom-color:#397b87!important;
+ color:#1e4a59!important;
+}
+.mobile-beta.beta-light #modernStudyVerse .word-target.is-open{
+ background:#abcfd0!important;
+}
+.mobile-beta.beta-light .study-launch,
+.mobile-beta.beta-light .available-author,
+.mobile-beta.beta-light .commentary-toggle{
+ background:#cadbd7!important;
+ color:#1f343c!important;
+ border-color:#8fa8a8!important;
+}
+.mobile-beta.beta-light .study-launch small,
+.mobile-beta.beta-light .available-author small,
+.mobile-beta.beta-light .commentary-toggle small{
+ color:#3e5c64!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card{
+ background:#dce7e2!important;
+ border-color:#90aaa8!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-card .word-sequence-main{
+ color:#1f343c!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-plain,
+.mobile-beta.beta-light #studyOverlayBody .word-atlas-text>span,
+.mobile-beta.beta-light #studyOverlayBody .word-atlas-head strong{
+ color:#28434c!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-rule{
+ background:#91aaa8!important;opacity:1!important;
+}
+.mobile-beta.beta-light #studyOverlayBody .word-sequence-nav button,
+.mobile-beta.beta-light .word-expand{
+ background:#cadbd7!important;
+ border-color:#8fa8a8!important;
+ color:#23434d!important;
+}
+/* The same soft canvas for navigation and edition popovers. */
+.mobile-beta.beta-light .modal-content,
+.mobile-beta.beta-light #readerEditionModal .modal-content,
+.mobile-beta.beta-light #readerNavModal .modal-content{
+ background:#dce4e0!important;
+ border-color:#8fa8a8!important;
+ color:#1f343c!important;
+}
+.mobile-beta.beta-light .modal-close,
+.mobile-beta.beta-light .edition-option,
+.mobile-beta.beta-light .search-hit{
+ background:#e9efeb!important;
+ border-color:#90aaa8!important;
+ color:#1f343c!important;
+}
+.mobile-beta.beta-light .edition-option[aria-pressed="true"]{
+ background:#c5dbd5!important;
+ border-color:#638e93!important;
+}
+
+/* v0.15.8 owner-approved small UI patch: clearer inline verse numerals.
+   Keep numbers subordinate to Scripture and preserve tap/scroll behavior. */
+.mobile-beta #verses .reader-verse .number{
+ font:700 13px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ color:#a4bdc7!important;
+}
+.mobile-beta.beta-light #verses .reader-verse .number{
+ color:#45616b!important;
+}
+
+/* v0.15.8 repair: light-mode full-screen study headers previously ended at
+   the parent panel's 18px horizontal inset, showing mismatched side bands.
+   Bleed the headers through that exact inset while keeping their controls
+   padded and leaving the actual study body at its original readable width. */
+.mobile-beta.beta-light.study-open section[aria-label="Commentary comparison"] .tools{
+ margin-left:-18px!important;
+ margin-right:-18px!important;
+ padding-left:18px!important;
+ padding-right:18px!important;
+ background:#cad8d2!important;
+ border-bottom:1px solid #91aaa8!important;
+}
+.mobile-beta.beta-light #studyOverlayHeader{
+ margin-left:-18px!important;
+ margin-right:-18px!important;
+ padding-left:18px!important;
+ padding-right:18px!important;
+ background:#dce4e0!important;
+ border-bottom:1px solid #91aaa8!important;
+}
+
+/* v0.15.9 owner-approved trial: full CGBC + Bible + SOTW logo from uploaded
+   transparent artwork. Branded top row only; no navigation or content changes.
+   Preserve the entire v0.15.8 Git baseline for instant rollback. */
+.mobile-beta #modernReaderHeader .brand-line{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:9px;margin-bottom:7px;
+}
+.mobile-beta #modernReaderHeader .reader-brandmark{
+ display:block;flex:1 1 auto;min-width:0;max-width:320px;
+ line-height:0;
+}
+.mobile-beta #modernReaderHeader .reader-brandmark img{
+ display:block;width:100%;max-width:320px;height:auto;max-height:69px;
+ object-fit:contain;object-position:left center;
+}
+.mobile-beta #modernReaderHeader .header-actions{
+ flex:0 0 auto;gap:5px;
+}
+/* Same source image, identical geometry in both modes. */
+.mobile-beta.beta-light #modernReaderHeader .reader-brandmark img{
+ filter:brightness(0);opacity:.75;
+}
+@media(max-width:375px){
+ .mobile-beta #modernReaderHeader .reader-brandmark img{max-height:55px}
+}
+
+/* v0.16.0 owner iPhone review: keep the combined CGBC+Bible mark while
+   returning space to search and theme controls. Only header presentation. */
+.mobile-beta #modernReaderHeader .brand-line{gap:8px!important;margin-bottom:6px!important}
+.mobile-beta #modernReaderHeader .reader-brandmark{max-width:238px!important}
+.mobile-beta #modernReaderHeader .reader-brandmark img{
+ max-width:238px!important;max-height:50px!important;
+}
+.mobile-beta #modernReaderHeader .header-actions{gap:5px!important;flex-shrink:0}
+.mobile-beta #modernReaderHeader .header-icon{
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ padding:9px!important;flex:0 0 44px!important;box-sizing:border-box!important;
+ border:1px solid #435760!important;border-radius:11px!important;
+ background:#203039!important;color:#dcebef!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+.mobile-beta #modernReaderHeader .header-icon svg{
+ width:24px!important;height:24px!important;display:block!important;flex:none!important;
+ stroke:currentColor!important;overflow:visible;
+}
+.mobile-beta.beta-light #modernReaderHeader .header-icon{
+ background:#bfd3cf!important;border-color:#8da9aa!important;color:#1c414d!important;
+}
+.mobile-beta #modernReaderHeader .header-icon:focus-visible{
+ outline:3px solid #8fc3cf!important;outline-offset:2px!important;
+}
+@media(max-width:375px){
+ .mobile-beta #modernReaderHeader .reader-brandmark img{max-height:45px!important}
+}
+/* The native iOS keyboard accessory row is not part of the web page.
+   Fix only the nearly invisible description/placeholder in the light search sheet. */
+.mobile-beta.beta-light #readerSearchModal .modern-panel-desc{
+ color:#3e5b64!important;
+}
+.mobile-beta.beta-light #modernSearchInput::placeholder{
+ color:#4e6770!important;opacity:1!important;
+}
+
+/* v0.16.1 owner-approved two-row header: full combined logo and More on the
+   first row; larger Search and translation on the passage row. */
+.mobile-beta #modernReaderHeader .brand-line{gap:9px!important;margin-bottom:7px!important}
+.mobile-beta #modernReaderHeader .reader-brandmark{max-width:270px!important}
+.mobile-beta #modernReaderHeader .reader-brandmark img{
+ max-width:270px!important;max-height:60px!important;
+}
+.mobile-beta #modernReaderHeader .reader-more-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ flex:0 0 auto;min-width:70px;min-height:44px;padding:8px 10px;
+ border:1px solid #506672;border-radius:11px;
+ background:#22333c;color:#e1edf0;font:650 13px system-ui;cursor:pointer;
+}
+.mobile-beta #modernReaderHeader .reader-more-button .more-dots{font-size:21px;line-height:12px;margin-top:-6px}
+.mobile-beta #modernReaderHeader .location-line{gap:8px!important;min-width:0}
+.mobile-beta #modernReaderHeader .location-picker{min-width:0;flex:1 1 auto}
+.mobile-beta #modernReaderHeader .location-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.mobile-beta #modernReaderHeader .location-actions .header-icon{
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ flex:0 0 46px!important;
+}
+.mobile-beta #modernReaderHeader #readerEdition{
+ min-height:46px;min-width:70px;padding:10px 12px;
+ font:650 13.5px/1 system-ui;white-space:nowrap;
+}
+.mobile-beta.beta-light #modernReaderHeader .reader-more-button{
+ background:#e1ece8;border-color:#a3bdbb;color:#25444d;
+}
+.mobile-beta #modernReaderHeader .reader-more-button:focus-visible{
+ outline:3px solid #8fc3cf;outline-offset:2px;
+}
+@media(max-width:375px){
+ .mobile-beta #modernReaderHeader .reader-brandmark img{max-height:54px!important}
+ .mobile-beta #modernReaderHeader .reader-brandmark{max-width:258px!important}
+ .mobile-beta #modernReaderHeader .reader-more-button{min-width:66px;padding:7px 8px}
+ .mobile-beta #modernReaderHeader #readerEdition{min-width:67px;padding:9px 9px}
+ .mobile-beta #modernReaderHeader .location-actions{gap:6px}
+}
+@media(max-width:340px){
+ .mobile-beta #modernReaderHeader #readerLocation{font-size:22px}
+ .mobile-beta #modernReaderHeader .reader-brandmark img{max-height:49px!important}
+}
+/* The More sheet is a resource browser with a real theme control and
+   expandable, source-linked descriptions. No new source data is created. */
+.mobile-beta #readerMoreModal .modal-content{max-width:540px}
+.mobile-beta #readerMoreModal .modern-panel-desc{margin-bottom:12px}
+.mobile-beta #readerMoreModal .more-appearance,
+.mobile-beta #readerMoreModal .more-resource{
+ width:100%;margin:0 0 9px;border:1px solid #53666d;border-radius:11px;
+ background:#21313a;color:#e8f1f3;
+}
+.mobile-beta #readerMoreModal .more-appearance{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:15px 13px;text-align:left;cursor:pointer;
+}
+.mobile-beta #readerMoreModal .more-item-title{font:650 15px/1.35 system-ui}
+.mobile-beta #readerMoreModal .more-item-note{font:500 12px/1.4 system-ui;color:#bdd0d6;text-align:right}
+.mobile-beta #readerMoreModal .more-resource>summary{
+ cursor:pointer;padding:15px 35px 15px 13px;position:relative;
+ list-style:none;font:650 15px/1.35 system-ui;
+}
+.mobile-beta #readerMoreModal .more-resource>summary::-webkit-details-marker{display:none}
+.mobile-beta #readerMoreModal .more-resource>summary:after{
+ content:"⌄";position:absolute;right:15px;top:12px;font-size:21px;color:#a9c3cb
+}
+.mobile-beta #readerMoreModal .more-resource[open]>summary:after{content:"⌃"}
+.mobile-beta #readerMoreModal .more-resource p{
+ margin:0;padding:0 13px 12px;font:13px/1.65 system-ui;color:#cfdee2;
+}
+.mobile-beta #readerMoreModal .more-resource-links{
+ display:flex;flex-wrap:wrap;gap:9px;padding:0 13px 14px;
+}
+.mobile-beta #readerMoreModal .more-resource-links a{
+ font:600 12px/1.4 system-ui;color:#b2e1ed;text-decoration:underline;
+ text-underline-offset:3px;
+}
+.mobile-beta.beta-light #readerMoreModal .more-appearance,
+.mobile-beta.beta-light #readerMoreModal .more-resource{
+ background:#eaf1ed;color:#263f47;border-color:#a8c2be;
+}
+.mobile-beta.beta-light #readerMoreModal .more-item-note,
+.mobile-beta.beta-light #readerMoreModal .more-resource p{color:#3f5b64}
+.mobile-beta.beta-light #readerMoreModal .more-resource>summary:after{color:#42636d}
+.mobile-beta.beta-light #readerMoreModal .more-resource-links a{color:#176077}
+
+/* v0.16.2 owner iPhone refinement: unboxed Search + hamburger top right,
+   full CGBC/Bible mark retained; second row reserves space for long books. */
+.mobile-beta #modernReaderHeader{
+ padding-left:12px!important;padding-right:12px!important;
+}
+.mobile-beta #modernReaderHeader .brand-line{gap:7px!important;margin-bottom:5px!important}
+.mobile-beta #modernReaderHeader .reader-brandmark{
+ flex:1 1 0!important;max-width:270px!important;min-width:0!important;
+}
+.mobile-beta #modernReaderHeader .reader-brandmark img{
+ display:block;width:100%!important;max-width:270px!important;
+ height:auto!important;max-height:60px!important;object-fit:contain;
+}
+.mobile-beta #modernReaderHeader .header-actions{
+ display:flex;align-items:center;gap:2px!important;flex:0 0 auto!important;
+}
+.mobile-beta #modernReaderHeader .header-icon,
+.mobile-beta #modernReaderHeader .reader-more-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:44px!important;min-width:44px!important;max-width:44px!important;
+ height:44px!important;min-height:44px!important;flex:0 0 44px!important;
+ border:0!important;border-radius:9px!important;padding:10px!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#d8e7ec!important;cursor:pointer;
+}
+.mobile-beta #modernReaderHeader .reader-more-button svg,
+.mobile-beta #modernReaderHeader .header-icon svg{
+ display:block;width:24px!important;height:24px!important;
+ stroke:currentColor;flex:0 0 24px!important;
+}
+.mobile-beta #modernReaderHeader .reader-more-button:active,
+.mobile-beta #modernReaderHeader .header-icon:active{
+ background:rgba(132,176,190,.16)!important;
+}
+.mobile-beta.beta-light #modernReaderHeader .reader-more-button,
+.mobile-beta.beta-light #modernReaderHeader .header-icon{
+ background:transparent!important;border:0!important;color:#294a56!important;
+}
+.mobile-beta #modernReaderHeader .location-line{gap:4px!important}
+.mobile-beta #modernReaderHeader .location-picker{
+ flex:1 1 auto!important;min-width:0!important;max-width:none!important;
+}
+.mobile-beta #modernReaderHeader #readerLocation{
+ flex:0 1 auto!important;min-width:0!important;
+ font-size:clamp(17px,5.1vw,25px)!important;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mobile-beta #modernReaderHeader #readerNavToggle{
+ flex:0 0 30px!important;min-width:30px!important;width:30px!important;
+ min-height:44px!important;padding:4px 2px!important;
+}
+.mobile-beta #modernReaderHeader .location-actions{
+ gap:0!important;flex:0 1 auto!important;min-width:0!important;
+}
+.mobile-beta #modernReaderHeader #readerEdition{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:0!important;max-width:88px!important;min-height:44px!important;
+ height:44px!important;border:0!important;border-radius:9px!important;
+ box-shadow:none!important;background:transparent!important;color:#d8e7ec!important;
+ padding:0 3px!important;font-size:clamp(11.5px,3.4vw,14px)!important;
+ line-height:1.2!important;white-space:nowrap!important;
+}
+.mobile-beta.beta-light #modernReaderHeader #readerEdition{
+ border:0!important;background:transparent!important;color:#284650!important;
+}
+.mobile-beta #modernReaderHeader #readerEdition:active{
+ background:rgba(132,176,190,.16)!important;
+}
+@media(max-width:375px){
+ .mobile-beta #modernReaderHeader .reader-brandmark{max-width:265px!important}
+ .mobile-beta #modernReaderHeader .reader-brandmark img{max-height:55px!important}
+ .mobile-beta #modernReaderHeader #readerLocation{font-size:clamp(17px,4.9vw,22px)!important}
+ .mobile-beta #modernReaderHeader #readerEdition{max-width:76px!important;font-size:12px!important}
+}
+@media(max-width:340px){
+ .mobile-beta #modernReaderHeader{padding-left:9px!important;padding-right:9px!important}
+ .mobile-beta #modernReaderHeader .header-actions{gap:0!important}
+ .mobile-beta #modernReaderHeader #readerLocation{font-size:17px!important}
+ .mobile-beta #modernReaderHeader #readerNavToggle{min-width:25px!important;width:25px!important;flex-basis:25px!important}
+}
+/* Long author names must never squeeze or distort the source badge.
+   Give the title a full line and keep the badge intact on its own row. */
+.mobile-beta #studyOverlayBody .voice-title.long-author-name{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:7px!important;
+}
+.mobile-beta #studyOverlayBody .voice-title.long-author-name strong{
+ display:block;max-width:100%;min-width:0;overflow-wrap:break-word;
+}
+.mobile-beta #studyOverlayBody .voice-title.long-author-name .source-chip{
+ display:inline-block!important;align-self:flex-start!important;
+ width:auto!important;max-width:100%!important;
+ flex:0 0 auto!important;white-space:normal!important;text-align:left!important;
+}

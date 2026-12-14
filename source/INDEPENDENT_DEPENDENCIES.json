@@ -1,0 +1,86 @@
+{
+  "status": "EXTERNAL_RESOURCE_ARCHIVES_PENDING",
+  "note": "These are known source dependencies, not proof of a complete recovery inventory. Additional library fonts, PDF viewer vendor assets, and dataset-specific external links must be audited. Preserve original source credits and rights.",
+  "repositories": [
+    {
+      "repository": "SOTW-ASV-1901/asv-1901-resources",
+      "commit": "bf8a4427e772a47311481f5d7ec9ea1df5dd11a8",
+      "role": "ASV text and original printed Bible facsimiles",
+      "source_zip": "https://github.com/SOTW-ASV-1901/asv-1901-resources/archive/bf8a4427e772a47311481f5d7ec9ea1df5dd11a8.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "SOTW-KJV-1769/kjv-1769-resources",
+      "commit": "bba00aeebafa96b9c02d2c8ddeb92c231ddec8e4",
+      "role": "KJV text and aligned study data",
+      "source_zip": "https://github.com/SOTW-KJV-1769/kjv-1769-resources/archive/bba00aeebafa96b9c02d2c8ddeb92c231ddec8e4.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "SOTW-BSB/-bsb-resources",
+      "commit": "3b2b59af61a3f8e440a9991d440853c0d264c5ef",
+      "role": "BSB text and interlinear",
+      "source_zip": "https://github.com/SOTW-BSB/-bsb-resources/archive/3b2b59af61a3f8e440a9991d440853c0d264c5ef.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "SOTW-WEBSTER-1833/webster-1833-resources",
+      "commit": "6b8bafb9f276d5b13a277e061af1b3f745875a84",
+      "role": "Webster 1833 text",
+      "source_zip": "https://github.com/SOTW-WEBSTER-1833/webster-1833-resources/archive/6b8bafb9f276d5b13a277e061af1b3f745875a84.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "SOTW-Original-Languages/original-language-resources",
+      "commit": "382cabbb41e1a8cd49cac6e7f2a31cf3cd77003a",
+      "role": "Original languages, lexicons, dictionary",
+      "source_zip": "https://github.com/SOTW-Original-Languages/original-language-resources/archive/382cabbb41e1a8cd49cac6e7f2a31cf3cd77003a.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "SOTW-Original-Languages/original-language-resources",
+      "commit": "ac18ece5fdf23dc947ee30bae483e24a34ac9c26",
+      "role": "Pinned Henry compaction data",
+      "source_zip": "https://github.com/SOTW-Original-Languages/original-language-resources/archive/ac18ece5fdf23dc947ee30bae483e24a34ac9c26.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "Stewards-of-the-Way/bible-foundation",
+      "commit": "c336aae0ebbc454218776e8ac2f6862d17ecff78",
+      "role": "Current foundation baseline",
+      "source_zip": "https://github.com/Stewards-of-the-Way/bible-foundation/archive/c336aae0ebbc454218776e8ac2f6862d17ecff78.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "Stewards-of-the-Way/bible-foundation",
+      "commit": "c173df6faf9b2dc0c6fbcd38d8fdeb0bcec28fce",
+      "role": "Pinned Nave/Torrey topical resources",
+      "source_zip": "https://github.com/Stewards-of-the-Way/bible-foundation/archive/c173df6faf9b2dc0c6fbcd38d8fdeb0bcec28fce.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "Stewards-of-the-Way/bible-foundation",
+      "commit": "b4a7702a8bb1f7410514b7f44663c49ecfd25d33",
+      "role": "Pinned question-and-answer resource",
+      "source_zip": "https://github.com/Stewards-of-the-Way/bible-foundation/archive/b4a7702a8bb1f7410514b7f44663c49ecfd25d33.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    },
+    {
+      "repository": "Stewards-of-the-Way/bible-foundation",
+      "commit": "d6152251b3073a718c6cbe9e6f3d285f0b7da3f3",
+      "role": "Pinned approved name article resource",
+      "source_zip": "https://github.com/Stewards-of-the-Way/bible-foundation/archive/d6152251b3073a718c6cbe9e6f3d285f0b7da3f3.zip",
+      "archive_status": "NOT_ACQUIRED",
+      "note": "Commit identifies source; verify actual bytes, rights, and required paths before localizing."
+    }
+  ]
+}

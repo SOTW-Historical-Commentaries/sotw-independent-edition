@@ -1,0 +1,203 @@
+/* Native commentary, shared pre-beta controls. */
+.native-commentary{margin:.5rem 0;min-width:0}
+.native-commentary .native-copy{white-space:pre-line;overflow-wrap:anywhere;margin:.55rem 0;line-height:1.65}
+.native-commentary .native-source-title{margin:.7rem 0;font-size:1.05rem}
+.native-commentary .native-source-title .native-copy{display:inline}
+.native-commentary .commentary-section{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 19%,transparent);border-radius:9px;margin:.5rem 0;padding:.3rem .65rem}
+.native-commentary summary{padding:.55rem .15rem;cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.native-commentary .commentary-section-content{min-width:0}
+.native-commentary .native-commentary-controls{display:flex;justify-content:flex-end;margin:.25rem 0}
+.native-commentary .native-expand-all,.native-commentary .native-note-marker{font:inherit;color:var(--accent);background:transparent;border:0;cursor:pointer;text-decoration:underline}
+.native-commentary .native-expand-all{font-size:.8rem;padding:.35rem}
+.native-commentary .native-note-marker{font-size:.8em;padding:0 .15em}
+.native-commentary .native-smallcaps{font-variant:small-caps}
+.native-commentary .native-scripture-link,.native-commentary .native-scripture-link .discovery-reference-entry,.native-commentary .native-scripture-link .discovery-inline-heading{display:inline}
+.native-commentary .native-scripture-link .discovery-inline-trigger{display:inline;padding:0;margin:0;font:inherit;text-align:left;vertical-align:baseline}
+.native-commentary .native-scripture-link .discovery-inline-preview{display:block;white-space:normal;margin:.5rem 0}
+
+/* Keep citation triggers in the sentence; only an opened preview breaks the flow. */
+body.mobile-beta #studyOverlayBody .commentary-context .native-commentary .commentary-section>summary{
+ font:700 20px/1.4 system-ui,sans-serif!important;padding:7px 6px!important;min-height:40px;
+}
+.native-commentary .commentary-section{margin:.35rem 0;padding:.2rem .55rem}
+body.mobile-beta #studyOverlayBody .native-commentary .native-scripture-link{display:inline!important;white-space:normal}
+body.mobile-beta #studyOverlayBody .native-commentary .native-scripture-link :is(.discovery-reference-entry,.discovery-inline-heading){display:contents!important}
+body.mobile-beta #studyOverlayBody .native-commentary .native-scripture-link .discovery-inline-trigger{
+ display:inline!important;float:none!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;
+ padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+ font:inherit!important;line-height:inherit!important;white-space:nowrap;vertical-align:baseline;overflow-wrap:normal;
+}
+body.mobile-beta #studyOverlayBody .native-commentary .native-scripture-link .discovery-inline-close{
+ display:inline-block!important;width:auto!important;min-width:0!important;min-height:0!important;margin:0 .2em!important;vertical-align:baseline;
+}
+body.mobile-beta #studyOverlayBody .native-commentary .native-scripture-link .discovery-inline-preview{
+ display:block!important;white-space:normal;margin:.5rem 0;
+}
+
+/* Native source paragraph, line and outline formatting. */
+.native-commentary .native-source-paragraph{margin:.55em 0;white-space:pre-line}
+.native-commentary .native-source-line{margin:.12em 0}
+.native-commentary .native-source-indent{margin-inline-start:1.1em}
+.native-commentary .native-exposition[data-outline-level="1"]{margin-inline-start:.45rem}
+.native-commentary .native-exposition[data-outline-level="2"]{margin-inline-start:.9rem}
+.native-commentary .native-exposition[data-outline-level="3"]{margin-inline-start:1.25rem}
+
+/* Commentary shares the Bible Topics reading hierarchy.
+   The passage-mode element is a SIBLING of commentary-context, not its child.
+   Scope styling to the author view so Topics, search, and the Bible are untouched. */
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody{
+ --commentary-heading:#f1f9fb;
+ --commentary-accent:#80c7d6;
+ --commentary-chevron:#a5cbd6;
+ --commentary-rule:#4b6670;
+}
+body.mobile-beta.beta-light #studyOverlay[data-view="author"] #studyOverlayBody{
+ --commentary-heading:#213f49;
+ --commentary-accent:#347b90;
+ --commentary-chevron:#497782;
+ --commentary-rule:#b6cdd4;
+}
+/* Scope headings are labels, never disclosure controls. */
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .commentary-scope-label{
+ color:var(--commentary-heading)!important;
+ font:750 17px/1.4 system-ui,sans-serif!important;
+ text-align:center;letter-spacing:-.01em;
+ margin:0 0 10px!important;padding:4px 0;
+ cursor:default;text-decoration:none;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .native-commentary{
+ margin:4px 0 10px;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary .commentary-section,
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .historical-preface-part{
+ background:transparent!important;box-shadow:none!important;
+ border:0!important;border-bottom:1px solid var(--commentary-rule)!important;
+ border-radius:0!important;margin:0!important;padding:0 0 4px!important;
+ min-width:0;
+}
+/* Same accent bar and trailing chevron as the Bible Topics top-level rows. */
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body :is(.native-commentary .commentary-section,.historical-preface-part)>summary{
+ display:flex!important;align-items:center;justify-content:space-between;gap:10px;
+ box-sizing:border-box;list-style:none!important;
+ min-height:44px;margin:2px 0 3px!important;padding:7px 5px 7px 8px!important;
+ border:0!important;border-left:3px solid var(--commentary-accent)!important;
+ border-radius:0!important;background:transparent!important;
+ color:var(--commentary-heading)!important;
+ font:700 19px/1.35 system-ui,sans-serif!important;
+ letter-spacing:-.015em;overflow-wrap:anywhere;
+ text-align:left;cursor:pointer;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body :is(.native-commentary .commentary-section,.historical-preface-part)>summary::-webkit-details-marker{display:none}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body :is(.native-commentary .commentary-section,.historical-preface-part)>summary::marker{content:""}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body :is(.native-commentary .commentary-section,.historical-preface-part)>summary::after{
+ content:"⌄"!important;flex:none;color:var(--commentary-chevron);
+ font:700 21px/1 system-ui;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body :is(.native-commentary .commentary-section,.historical-preface-part)[open]>summary::after{content:"⌃"!important}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body :is(.native-commentary .commentary-section,.historical-preface-part)>summary:focus-visible{
+ outline:2px solid var(--commentary-chevron);outline-offset:2px;
+}
+/* Nested outlines, notes and quotation controls use the smaller topic-subsection
+   scale; preserve their actual native hierarchy and labels. */
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary :is(.native-quotation,.native-notes,.native-note,.native-exposition[data-outline-level])>summary{
+ font:700 15px/1.4 system-ui,sans-serif!important;letter-spacing:0;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary :is(.native-note,.native-exposition[data-outline-level])>summary{
+ border-left:0!important;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary .native-exposition[data-outline-level="1"]{margin-inline-start:.45rem!important}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary .native-exposition[data-outline-level="2"]{margin-inline-start:.9rem!important}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary .native-exposition[data-outline-level="3"]{margin-inline-start:1.25rem!important}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .native-commentary .commentary-section-content{padding:0 2px 4px 8px;min-width:0}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .native-commentary .native-copy{
+ margin:5px 0 8px!important;white-space:pre-line;line-height:1.65;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .native-commentary .native-source-title{
+ color:var(--commentary-heading);font:700 17px/1.4 system-ui,sans-serif;
+ margin:8px 0 10px!important;white-space:normal;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .native-commentary .native-source-title .native-copy{
+ color:inherit;font:inherit;white-space:normal;margin:0!important;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .native-commentary .native-commentary-controls{
+ margin:0 0 3px;padding:0;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .native-commentary .native-expand-all{
+ color:var(--commentary-chevron);font:600 13px/1.4 system-ui;
+ min-height:32px;padding:4px 3px;
+}
+
+/* True nested disclosures are inside the parent's content. Do not add
+   another full-width top-level accent bar or multiply indentation by depth. */
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary .native-exposition[data-outline-level]{
+ margin-inline-start:.35rem!important;
+}
+body.mobile-beta #studyOverlay[data-view="author"] #studyOverlayBody .voice-body .native-commentary .native-exposition[data-outline-level]>summary{
+ font:700 15px/1.4 system-ui,sans-serif!important;letter-spacing:0;border-left:0!important;
+}
+
+/* Use existing Scripture-reference row; no added toolbar. */
+body.mobile-beta #studyOverlayBody .commentary-context.has-verse-navigation>.commentary-context-reference{display:block!important;max-width:calc(100% - 146px)!important;width:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.mobile-beta #studyOverlayBody .commentary-verse-nav{position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:flex-end;gap:0;min-height:44px;max-width:142px;color:#a5cbd6;z-index:2}
+body.mobile-beta #studyOverlayBody .commentary-verse-nav .commentary-verse-step{flex:none;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:inherit!important;font:600 24px/1 system-ui!important;cursor:pointer}
+body.mobile-beta #studyOverlayBody .commentary-verse-nav .commentary-verse-step:disabled{opacity:.35;cursor:default}
+body.mobile-beta #studyOverlayBody .commentary-verse-nav .commentary-verse-step:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body.mobile-beta #studyOverlayBody .commentary-verse-nav-label{font:600 12px/1.3 system-ui;white-space:nowrap}
+body.mobile-beta.beta-light #studyOverlayBody .commentary-verse-nav{color:#497782}
+body.mobile-beta #studyOverlayBody .commentary-verse-nav-status{font:500 13px/1.4 system-ui;color:inherit;margin:6px 0}
+body.mobile-beta #studyOverlayBody .commentary-verse-nav-status[hidden]{display:none!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Prioritize the original Scripture relationship explanation, then its preview. */
+
+
+
+
+
+
+
+
+
+
+/* Discover Scripture Connections: existing typed relationships only. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

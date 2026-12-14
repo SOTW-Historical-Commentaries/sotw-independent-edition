@@ -1,0 +1,77 @@
+/* ASV-only facsimile access, hidden unless an indexed 1901 original printed page exists */
+.mobile-beta #readerNavModal .modern-panel-desc:empty{display:none}
+.mobile-beta #asvSourceEntry[hidden]{display:none!important}
+.mobile-beta #asvSourceEntry{flex:0 0 auto;width:100%;margin:0 0 12px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #445e69;border-radius:10px;padding:10px 12px;background:transparent;color:#c4e1e9;font:600 13px system-ui;text-align:left;cursor:pointer}
+.mobile-beta #asvSourceEntry small{font:11px system-ui;color:#bbd2d9}
+.mobile-beta .asv-page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+.mobile-beta .asv-page-controls button{padding:9px 10px;background:#2c414b;color:#e3f0f4;border:1px solid #536b77;border-radius:9px;font:600 12px system-ui}
+.mobile-beta .asv-page-controls button:disabled{opacity:.35}
+.mobile-beta .asv-metadata{font:13px/1.6 system-ui;color:#b7cbd3}
+.mobile-beta .asv-native-link{display:block;text-align:center;padding:14px 12px;background:#91bfcb;color:#152d34;border-radius:9px;font:700 14px system-ui;text-decoration:none;margin:12px 0}
+.mobile-beta .asv-help{font:12px/1.6 system-ui;color:#a9c2cc}
+.mobile-beta .asv-pdf-preview{width:100%;height:min(54svh,580px);border:1px solid #536b77;border-radius:8px;background:white}
+.mobile-beta.beta-light #asvSourceEntry{background:#edf5f3;border-color:#bfd0d1;color:#2b535e}
+.mobile-beta.beta-light #asvSourceEntry small{color:#50717a}
+.mobile-beta.beta-light .asv-page-controls button{background:#e5eff0;color:#29474f;border-color:#b5cccd}
+.mobile-beta.beta-light .asv-metadata,.mobile-beta.beta-light .asv-help{color:#526b74}
+
+
+/* v0.12: render one authentic ASV PDF page in canvas instead of blank iOS iframe */
+.mobile-beta .asv-zoom-controls{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:12px 0}
+.mobile-beta .asv-zoom-controls button{background:#29434e;color:#eaf2f4;border:1px solid #66838e;border-radius:9px;padding:9px 10px;font:650 12px system-ui}
+.mobile-beta .asv-zoom-controls span{font-size:11px;text-align:center}
+.mobile-beta .asv-canvas-area{display:block;width:100%;min-height:0;overflow:auto;background:transparent;border:0;border-radius:8px;-webkit-overflow-scrolling:touch}
+.mobile-beta .asv-canvas-area canvas{display:block;max-width:none!important;min-height:0;margin:0 auto;border:1px solid #a6b2b7;background:#fff;box-shadow:0 4px 18px #0002}
+.mobile-beta.beta-light .asv-zoom-controls button{background:#e2efef;border-color:#a3bfc6;color:#23434e}
+
+/* v0.13: let the historical page dominate the screen. Fallback appears on failure. */
+.mobile-beta #asvScanContent .asv-native-link[hidden]{display:none!important}
+.mobile-beta #asvScanContent .asv-native-link{
+ display:block;margin:10px 0 16px;padding:9px 10px;
+ text-align:left;border:1px solid #607f8a;border-radius:8px;
+ color:#b9dce7;background:transparent;font:600 12px system-ui;
+ text-decoration:underline;text-underline-offset:2px;
+}
+.mobile-beta #asvScanContent .asv-page-controls{margin:5px 0 9px}
+.mobile-beta #asvScanContent .asv-metadata{margin:0 0 8px}
+.mobile-beta #asvScanContent .asv-render-status{margin:8px 0;font-size:11px}
+.mobile-beta #asvScanContent .asv-canvas-area{margin-top:2px}
+.mobile-beta.beta-light #asvScanContent .asv-native-link{
+ color:#315e6c;border-color:#b6cfd2;background:transparent
+}
+
+/* Desktop ASV workspace: one original scan and the existing reader on the right. */
+@media(min-width:1100px) and (pointer:fine){
+.mobile-beta.asv-desktop-open main{max-width:none!important;padding:12px 20px 0!important}
+.mobile-beta.asv-desktop-open .layout{grid-template-columns:minmax(0,7fr) minmax(0,3fr)!important;gap:16px!important;position:relative;align-items:start!important}
+.mobile-beta.asv-desktop-open #desktopAsvPane{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:4px;height:var(--asv-workspace-height,calc(100svh - 160px));overflow:hidden;padding:0 14px 8px 0;border-right:1px solid #526b75;box-sizing:border-box}
+.mobile-beta.asv-desktop-open .layout>.scripture{grid-column:2!important;grid-row:1!important;min-width:0!important}
+.mobile-beta.asv-desktop-open .layout>section[aria-label="Commentary comparison"]{display:none!important}
+.mobile-beta.asv-desktop-open.study-open .layout>section[aria-label="Commentary comparison"]{display:flex!important;grid-column:2!important;grid-row:1!important;position:relative!important;top:0!important;z-index:61!important;height:var(--asv-workspace-height,calc(100svh - 160px))!important;min-height:0!important;max-height:none!important;padding:0 12px 8px!important;border:0!important;background:#152129!important;overflow:hidden!important}
+.mobile-beta.beta-light.asv-desktop-open.study-open .layout>section[aria-label="Commentary comparison"]{background:#f8faf8!important}
+.mobile-beta.asv-desktop-open.study-open .layout>.scripture{visibility:hidden}
+.mobile-beta.asv-desktop-open.study-open #studyBodyScroll{flex:1 1 auto!important;max-height:none!important;min-height:0!important;overflow-y:auto!important}
+.mobile-beta.asv-desktop-open.study-open #studyBodyScroll #studyHeading,.mobile-beta.asv-desktop-open.study-open #studyBodyScroll #modernStudyVerse{display:block!important}
+.mobile-beta.asv-desktop-open.study-open #studyOverlay{inset:54px 0 0!important}
+.mobile-beta.asv-desktop-open.study-open #chapterFooter{display:none!important}
+.mobile-beta.asv-desktop-open #studyShade{display:none!important}
+.mobile-beta.asv-desktop-open .word-sequence-nav button{display:inline-flex!important}
+.mobile-beta.asv-desktop-open #desktopAsvPane .asv-canvas-area{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.mobile-beta.asv-desktop-open #desktopAsvPane .asv-canvas-area canvas{margin:0 auto;box-sizing:border-box}
+.mobile-beta.asv-desktop-open .desktop-asv-bar,.mobile-beta.asv-desktop-open .desktop-asv-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.mobile-beta.asv-desktop-open #desktopAsvPane button{border:0;background:transparent;color:inherit;font:600 14px system-ui;padding:8px 4px;cursor:pointer}
+.mobile-beta.asv-desktop-open #desktopAsvPane button:disabled{opacity:.35;cursor:default}
+.mobile-beta.asv-desktop-open #desktopAsvPane a{font:12px system-ui;color:inherit;text-decoration:underline}
+.mobile-beta.asv-desktop-open #verses{height:calc(var(--asv-workspace-height,calc(100svh - 160px)) - 58px)!important;max-height:calc(var(--asv-workspace-height,calc(100svh - 160px)) - 58px)!important;overflow-y:auto!important}
+}
+
+@media(min-width:1100px) and (pointer:fine){
+.mobile-beta.asv-desktop-open #desktopAsvPane .asv-canvas-area{border-radius:0;scrollbar-gutter:stable}
+.mobile-beta.asv-desktop-open #desktopAsvPane .desktop-asv-tools{flex:0 0 58px;border-top:1px solid #2d3d46;align-items:flex-start;padding-top:5px;color:#a7bec7;flex-wrap:nowrap}
+.mobile-beta.asv-desktop-open #desktopAsvPane .desktop-asv-tools button{font:600 18px/1.3 system-ui;color:inherit;min-height:44px}
+.mobile-beta.asv-desktop-open #desktopAsvPane .desktop-asv-tools .asv-metadata{align-self:center;font-size:13px}
+.mobile-beta.beta-light.asv-desktop-open #desktopAsvPane .desktop-asv-tools{color:#315b69;border-top-color:#d4dfdd}
+.mobile-beta.asv-desktop-open #desktopAsvPane .asv-desktop-status:not(.asv-error),.mobile-beta.asv-desktop-open #desktopAsvPane a[hidden]{display:none!important}
+.mobile-beta.asv-desktop-open .asv-page-boundary{display:block;text-align:center;border-top:1px solid #526b75;margin:14px 0 8px;padding:4px 0 0;font:500 12px/1.3 system-ui;color:#a7bec7}
+.mobile-beta.beta-light.asv-desktop-open .asv-page-boundary{color:#315b69;border-color:#b4cbcc}
+}
