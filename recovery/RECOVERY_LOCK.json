@@ -1,0 +1,110 @@
+{
+  "format": "sotw-recovery-lock-v1",
+  "source_commit": "3890e93d8c7b60e56698cda8fa11b60d0cfd3503",
+  "source_manifest_sha256": "cc170a90829e5c967c19efbe4da7143b054dff267f2a0ddedea16c327e48fc90",
+  "release_id": 482334733,
+  "owner_acceptance": {
+    "date": "2026-12-14",
+    "browser_tests": "12/12 PASS",
+    "pdf": "Owner reports PDF looks good",
+    "rights": "Owner confirms rights handled separately; no further rights review requested. Preserve notices; do not infer blanket third-party license."
+  },
+  "assets": [
+    {
+      "name": "RECOVERY_INDEX.json",
+      "id": 881965522,
+      "sha256": "b2a3fabfbb2b12ad089c10902e48ece4ae7188d83d5a6aed2ecca06dbf331842",
+      "bytes": 7219
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "id": 881965612,
+      "sha256": "638e8356d98748295f704260cfb5e09b03977255ceda4fb816fa075f018ecbf3",
+      "bytes": 1766
+    },
+    {
+      "name": "SOTW-ASV-1901--asv-1901-resources--bf8a4427e772a47311481f5d7ec9ea1df5dd11a8.zip",
+      "id": 881963663,
+      "sha256": "6a173f75103d20eb8dff3db43fdcbce93a3c7f59e9f109b8217b1abed925eac3",
+      "bytes": 146133508
+    },
+    {
+      "name": "SOTW-BSB---bsb-resources--3b2b59af61a3f8e440a9991d440853c0d264c5ef.zip",
+      "id": 881964154,
+      "sha256": "caf14cc195f3ecfeca9c54ba389027c5b6038a65c034df3bf9538a54450c9127",
+      "bytes": 17407766
+    },
+    {
+      "name": "SOTW-KJV-1769--kjv-1769-resources--bba00aeebafa96b9c02d2c8ddeb92c231ddec8e4.zip",
+      "id": 881964333,
+      "sha256": "7a4a93497095c9a978e5b610592021f77cd36386a7944f1edddf66448c85fd1e",
+      "bytes": 3407173
+    },
+    {
+      "name": "SOTW-Original-Languages--original-language-resources--382cabbb41e1a8cd49cac6e7f2a31cf3cd77003a.zip",
+      "id": 881964433,
+      "sha256": "2a181061dc50ccc787afdcfd26d67c50cb8e930d9c462cda0ee0ccfbbad3e2ea",
+      "bytes": 30941216
+    },
+    {
+      "name": "SOTW-Original-Languages--original-language-resources--ac18ece5fdf23dc947ee30bae483e24a34ac9c26.zip",
+      "id": 881964568,
+      "sha256": "458d5a87e6624cea47341992dc42bf8be3eadc2e44c0af135e000b83aa85a2fa",
+      "bytes": 33174421
+    },
+    {
+      "name": "SOTW-Original-Languages-2--original-language-resources--2fb39e56cc633cfd10f6abbe529e504023959ce0.zip",
+      "id": 881964716,
+      "sha256": "91d4cc6560152cd27b604453fd1ae60b9da013b32b243bd06f7706baa5cbbaee",
+      "bytes": 23265524
+    },
+    {
+      "name": "SOTW-WEBSTER-1833--webster-1833-resources--6b8bafb9f276d5b13a277e061af1b3f745875a84.zip",
+      "id": 881964860,
+      "sha256": "6306fa38cdef61efd1938a5be5454f370732cdcf96b05d20f5759dba0723c688",
+      "bytes": 3247336
+    },
+    {
+      "name": "Stewards-of-the-Way--bible-foundation--b4a7702a8bb1f7410514b7f44663c49ecfd25d33.zip",
+      "id": 881964975,
+      "sha256": "c824bf0f9ab455fb7b87daaf252cf233c6fd5760220466e5fe9e5a297e5e358e",
+      "bytes": 18282295
+    },
+    {
+      "name": "Stewards-of-the-Way--bible-foundation--c173df6faf9b2dc0c6fbcd38d8fdeb0bcec28fce.zip",
+      "id": 881965123,
+      "sha256": "e13bc3e4cf684748c73af1d13027610da298335a68171612faff1f7f4efe7f62",
+      "bytes": 22785347
+    },
+    {
+      "name": "Stewards-of-the-Way--bible-foundation--c336aae0ebbc454218776e8ac2f6862d17ecff78.zip",
+      "id": 881965270,
+      "sha256": "f43ae5440ee1e3194cb6e9db59e912c2c7d2642da042874dc792eab97e1c83c9",
+      "bytes": 22794821
+    },
+    {
+      "name": "Stewards-of-the-Way--bible-foundation--d6152251b3073a718c6cbe9e6f3d285f0b7da3f3.zip",
+      "id": 881965396,
+      "sha256": "8a4bdb4d49d60f4b8768bce91c2dc4ef4317b40da0c8013f2113457b37f3cfe6",
+      "bytes": 18728272
+    }
+  ],
+  "vendor_packages": [
+    {
+      "name": "pdfjs-dist",
+      "version": "3.11.174",
+      "folder": "pdfjs"
+    },
+    {
+      "name": "@fontsource/literata",
+      "version": "5.2.4",
+      "folder": "literata"
+    },
+    {
+      "name": "@fontsource/m-plus-1p",
+      "version": "5.2.1",
+      "folder": "m-plus-1p"
+    }
+  ],
+  "vendor_note": "Recovery substitute font distributions are pinned Fontsource packages, not a claim of byte parity with Google's live font CSS. PDF.js version preserved; disable eval for recovery rendering."
+}
