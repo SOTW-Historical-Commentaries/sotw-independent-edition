@@ -55,10 +55,15 @@ def vendor(work,archives):
     archives.mkdir(parents=True,exist_ok=True)
     vendor_root=work/'site'/'__vendor__';vendor_root.mkdir()
     records=[]
+    offline=(archives/'VENDOR_INDEX.json').is_file()
+    known={x['package']:x for x in json.loads((archives/'VENDOR_INDEX.json').read_text())} if offline else {}
     for spec in LOCK['vendor_packages']:
         package=spec['name']+'@'+spec['version']
-        output=subprocess.check_output(['npm','pack',package,'--ignore-scripts','--json','--pack-destination',str(archives)],text=True)
-        rec=json.loads(output)[0];p=archives/rec['filename']
+        if offline:
+            rec=known[package];p=archives/rec['archive'];require(p.stat().st_size==rec['bytes'] and sha(p)==rec['sha256'],'Archived vendor mismatch '+package)
+        else:
+            output=subprocess.check_output(['npm','pack',package,'--ignore-scripts','--json','--pack-destination',str(archives)],text=True)
+            rec=json.loads(output)[0];p=archives/rec['filename']
         integrity='sha512-'+base64.b64encode(hashlib.sha512(p.read_bytes()).digest()).decode()
         require(rec['integrity']==integrity,'Package integrity mismatch '+package)
         dest=vendor_root/spec['folder'];dest.mkdir()
@@ -70,8 +75,12 @@ def vendor(work,archives):
                 with t.extractfile(m) as f:q.write_bytes(f.read())
         require(any(p.name.lower().startswith(('license','ofl')) for p in dest.iterdir()),'Vendor license missing '+package)
         records.append({'package':package,'archive':p.name,'sha256':sha(p),'integrity':integrity,'bytes':p.stat().st_size})
-    (archives/'VENDOR_INDEX.json').write_text(json.dumps(records,indent=2)+'\n')
-    (archives/'VENDOR_SHA256SUMS.txt').write_text(''.join(sha(p)+'  '+p.name+'\n' for p in sorted(archives.iterdir()) if p.is_file()))
+    if offline:
+        require(records==list(known.values()),'Vendor index mismatch')
+        subprocess.run(['sha256sum','--check','--quiet','VENDOR_SHA256SUMS.txt'],cwd=archives,check=True)
+    else:
+        (archives/'VENDOR_INDEX.json').write_text(json.dumps(records,indent=2)+'\n')
+        (archives/'VENDOR_SHA256SUMS.txt').write_text(''.join(sha(p)+'  '+p.name+'\n' for p in sorted(archives.iterdir()) if p.is_file() and p.name!='VENDOR_SHA256SUMS.txt'))
     # Generated recovery copy only. Replace font stylesheets with local package CSS.
     site=work/'site'
     for p in [site/'mobile-bible-sotw/index.html',site/'mobile-bible-beta/index.html']:
@@ -89,7 +98,8 @@ def vendor(work,archives):
     require("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/" in s,'PDF.js source changed')
     s=s.replace("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/","/__vendor__/pdfjs/build/")
     # Preserve PDF.js version, avoid eval on the recovery reader (CVE-2024-4367).
-    s=s.replace('pdfjsLib.getDocument({','pdfjsLib.getDocument({isEvalSupported:false,')
+    require('lib.getDocument({url:pdfUrl,withCredentials:false})' in s,'PDF rendering call changed')
+    s=s.replace('lib.getDocument({url:pdfUrl,withCredentials:false})','lib.getDocument({url:pdfUrl,withCredentials:false,isEvalSupported:false})')
     # Direct scan hyperlinks must resolve locally, too.
     s=s.replace("https://raw.githubusercontent.com/SOTW-ASV-1901/asv-1901-resources/main/","/__raw__/SOTW-ASV-1901/asv-1901-resources/main/")
     fac.write_text(s)
