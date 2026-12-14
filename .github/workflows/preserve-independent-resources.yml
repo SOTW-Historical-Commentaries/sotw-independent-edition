@@ -1,0 +1,90 @@
+name: Preserve Independent Recovery Resources
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preserve-independent-resources.yml'
+permissions:
+  contents: write
+concurrency:
+  group: independent-resource-preservation
+  cancel-in-progress: false
+jobs:
+  preserve:
+    if: github.repository == 'SOTW-Historical-Commentaries/sotw-independent-edition' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: independent-recovery-2026-12-14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify and archive exact dependency revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "SOTW-Historical-Commentaries/sotw-independent-edition"
+          python3 scripts/preserve-resources.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/recovery-assets"
+          cd "$RUNNER_TEMP/recovery-assets"
+          sha256sum --check SHA256SUMS.txt
+          test "$(find . -maxdepth 1 -name '*.zip' | wc -l)" -eq 11
+      - name: Preserve in draft recovery release; verify remote assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "SOTW-Historical-Commentaries/sotw-independent-edition"
+          release_id() {
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate \
+              --jq '.[] | select(.tag_name == "independent-recovery-2026-12-14") | .id'
+          }
+          id="$(release_id)"
+          if [ -z "$id" ]; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft \
+              --target 3890e93d8c7b60e56698cda8fa11b60d0cfd3503 \
+              --title "Independent Edition recovery resources | 2026-12-14" \
+              --notes "Preservation-only draft. Exact source revisions and checksums. Not a public release or website deployment. Rights review, external vendor assets, recovery routing and browser acceptance remain pending."
+            id="$(release_id)"
+          fi
+          [[ "$id" =~ ^[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq .draft)" = true
+          cd "$RUNNER_TEMP/recovery-assets"
+          for f in *.zip RECOVERY_INDEX.json SHA256SUMS.txt; do
+            expected="$(sha256sum "$f" | cut -d' ' -f1)"
+            assets="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100")"
+            aid="$(jq -r --arg n "$f" '.[]|select(.name==$n)|.id' <<< "$assets")"
+            if [ -z "$aid" ]; then
+              gh release upload "$TAG" "$f" --repo "$GITHUB_REPOSITORY"
+              assets="$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100")"
+              aid="$(jq -r --arg n "$f" '.[]|select(.name==$n)|.id' <<< "$assets")"
+            fi
+            [[ "$aid" =~ ^[0-9]+$ ]]
+            remote_digest="$(jq -r --arg n "$f" '.[]|select(.name==$n)|.digest // empty' <<< "$assets")"
+            remote_size="$(jq -r --arg n "$f" '.[]|select(.name==$n)|.size' <<< "$assets")"
+            test "$remote_size" = "$(stat -c%s "$f")"
+            if [ -z "$remote_digest" ]; then
+              gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$aid" > "$RUNNER_TEMP/readback.bin"
+              test "$(sha256sum "$RUNNER_TEMP/readback.bin" | cut -d' ' -f1)" = "$expected"
+              rm "$RUNNER_TEMP/readback.bin"
+            else
+              test "$remote_digest" = "sha256:$expected"
+            fi
+            printf 'Verified remote asset: %s\n' "$f"
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq .draft)" = true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" --jq length)" -eq 13
+          echo "PASS: eleven verified snapshots plus index and checksums; draft release ID $id. Recovery and rights gates remain pending." >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain audit reports
+        uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: independent-recovery-audit
+          path: |
+            ${{ runner.temp }}/recovery-assets/RECOVERY_INDEX.json
+            ${{ runner.temp }}/recovery-assets/SHA256SUMS.txt
+          retention-days: 30
