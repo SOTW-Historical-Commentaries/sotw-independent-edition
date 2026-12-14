@@ -1,35 +1,67 @@
-name: Publish Independent Test Site
+name: Copy and Publish Independent Test Site
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/independent-test-pages.yml'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: independent-test-pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  copy-and-publish:
     if: github.repository == 'SOTW-Historical-Commentaries/sotw-independent-edition' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - name: Download and verify exact preservation archive
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ARCHIVE: SOTW_Independent_Edition_Preservation_Candidate_2026-12-14.zip
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Reconstruct scrubbed archive from pinned public source
+        shell: bash
         run: |
-          gh release download pre-beta-2026-12-14 --repo "$GITHUB_REPOSITORY" --pattern "$ARCHIVE" --dir "$RUNNER_TEMP"
-          cd "$RUNNER_TEMP"
-          echo "b581aa4925cf86bcb79fdaa9c40875849af1067d265b6c38324157fb8e3f1a24  $ARCHIVE" | sha256sum --check
-          unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/candidate"
-          cd "$RUNNER_TEMP/candidate"
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "SOTW-Historical-Commentaries/sotw-independent-edition"
+          test "$(git remote get-url origin)" = "https://github.com/$GITHUB_REPOSITORY"
+          if [ ! -d source ]; then
+            curl --fail --location --retry 4 --output "$RUNNER_TEMP/original.zip" \
+              "https://codeload.github.com/SOTW-Historical-Commentaries/historical-commentary-resources/zip/7fbb8afca492e0c723e888e707c6612c4a6b4352"
+            python3 scripts/reconstruct-independent.py "$RUNNER_TEMP/original.zip" source scripts/recipe
+          fi
+          cd source
+          echo "cc170a90829e5c967c19efbe4da7143b054dff267f2a0ddedea16c327e48fc90  SHA256SUMS.txt" | sha256sum --check
           sha256sum --check --quiet SHA256SUMS.txt
-      - name: Prepare separate test site
-        run: python3 scripts/prepare-independent-pages.py "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/independent-pages"
+          test "$(find . -type f | wc -l)" -eq 8902
+          test "$(find . -type l | wc -l)" -eq 0
+      - name: Prepare separate browser-test site
+        run: python3 scripts/prepare-independent-pages.py source "$RUNNER_TEMP/independent-pages"
+      - name: Preserve exact source in this repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "SOTW-Historical-Commentaries/sotw-independent-edition"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.autocrlf false
+          # The preserved source sits under source/, so its original workflows are inert.
+          git add -f -- source
+          test "$(git ls-files source | wc -l)" -eq 8902
+          if ! git diff --cached --quiet; then
+            git fetch origin main
+            test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+            git commit -m "Preserve verified independent source snapshot (8902 files)"
+            git push origin HEAD:refs/heads/main
+          fi
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          echo "Verified independent source saved in repository under source/." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
