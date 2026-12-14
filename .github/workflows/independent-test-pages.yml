@@ -1,0 +1,38 @@
+name: Publish Independent Test Site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: independent-test-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'SOTW-Historical-Commentaries/sotw-independent-edition' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download and verify exact preservation archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: SOTW_Independent_Edition_Preservation_Candidate_2026-12-14.zip
+        run: |
+          gh release download pre-beta-2026-12-14 --repo "$GITHUB_REPOSITORY" --pattern "$ARCHIVE" --dir "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          echo "b581aa4925cf86bcb79fdaa9c40875849af1067d265b6c38324157fb8e3f1a24  $ARCHIVE" | sha256sum --check
+          unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/candidate"
+          cd "$RUNNER_TEMP/candidate"
+          sha256sum --check --quiet SHA256SUMS.txt
+      - name: Prepare separate test site
+        run: python3 scripts/prepare-independent-pages.py "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/independent-pages"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/independent-pages
+      - uses: actions/deploy-pages@v4
+        id: deployment
