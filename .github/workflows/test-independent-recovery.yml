@@ -13,7 +13,7 @@ concurrency:
 jobs:
   recovery:
     if: github.repository == 'SOTW-Historical-Commentaries/sotw-independent-edition' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
