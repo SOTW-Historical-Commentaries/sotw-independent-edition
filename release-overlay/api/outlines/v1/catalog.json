@@ -1,0 +1,477 @@
+{
+  "schema": "sotw-outline-catalog/1.0.0",
+  "source_id": "berean-book-outlines",
+  "source_title": "Berean Book Outlines",
+  "source_url": "https://bereanbible.com/bsb_book_outlines.pdf",
+  "terms_url": "https://berean.bible/terms.htm",
+  "source_sha256": "a3a648d85ce85bf0f7d2404769ebfcb73e6e3e3dd880eb8122b2d4d0318ff0e0",
+  "translation_independent": true,
+  "coverage": {
+    "available": 66,
+    "total": 66
+  },
+  "books": [
+    {
+      "book_code": "GEN",
+      "book_name": "Genesis",
+      "path": "genesis.json",
+      "node_count": 95,
+      "git_blob_sha": "c1a681a61335dc48f9f492f9a2b1b9f589d17ad2"
+    },
+    {
+      "book_code": "EXO",
+      "book_name": "Exodus",
+      "path": "exodus.json",
+      "node_count": 121,
+      "git_blob_sha": "64a07072ae792d6a092cd550d1215362ce1f7563"
+    },
+    {
+      "book_code": "LEV",
+      "book_name": "Leviticus",
+      "path": "leviticus.json",
+      "node_count": 75,
+      "git_blob_sha": "9a9a21b597b592db6305b35a7d4a9948d44c5877"
+    },
+    {
+      "book_code": "NUM",
+      "book_name": "Numbers",
+      "path": "numbers.json",
+      "node_count": 105,
+      "git_blob_sha": "bbf23dbf69a289c2877e70f0fd1089dd99bafd6a"
+    },
+    {
+      "book_code": "DEU",
+      "book_name": "Deuteronomy",
+      "path": "deuteronomy.json",
+      "node_count": 108,
+      "git_blob_sha": "a096ef8188cb7f665f5e5938a030c3fb89e426cf"
+    },
+    {
+      "book_code": "JOS",
+      "book_name": "Joshua",
+      "path": "joshua.json",
+      "node_count": 62,
+      "git_blob_sha": "d577ee8e090ccf833324bf246daea7c2d14c63bb"
+    },
+    {
+      "book_code": "JDG",
+      "book_name": "Judges",
+      "path": "judges.json",
+      "node_count": 63,
+      "git_blob_sha": "52426dee090717edb6408bb2ca0ac90ae56c0192"
+    },
+    {
+      "book_code": "RUT",
+      "book_name": "Ruth",
+      "path": "ruth.json",
+      "node_count": 16,
+      "git_blob_sha": "e8602fe5bf16a65caaa405d41b4654313c5e00ec"
+    },
+    {
+      "book_code": "1SA",
+      "book_name": "1 Samuel",
+      "path": "first-samuel.json",
+      "node_count": 85,
+      "git_blob_sha": "d2453c3c7d581211060a0dda28bf1f83ab0d7a96"
+    },
+    {
+      "book_code": "2SA",
+      "book_name": "2 Samuel",
+      "path": "second-samuel.json",
+      "node_count": 64,
+      "git_blob_sha": "142eccc3847b146391351605804a013f4b4cadfd"
+    },
+    {
+      "book_code": "1KI",
+      "book_name": "1 Kings",
+      "path": "first-kings.json",
+      "node_count": 132,
+      "git_blob_sha": "f136096571cdb5f3b4f7c43ddbcb4eef0216a9a5"
+    },
+    {
+      "book_code": "2KI",
+      "book_name": "2 Kings",
+      "path": "second-kings.json",
+      "node_count": 155,
+      "git_blob_sha": "515537f30160e42d32526568fcf6ce43ce2cf850"
+    },
+    {
+      "book_code": "1CH",
+      "book_name": "1 Chronicles",
+      "path": "first-chronicles.json",
+      "node_count": 85,
+      "git_blob_sha": "1da65a5396f1d0b57b91bfee49b8cc38e0e2853b"
+    },
+    {
+      "book_code": "2CH",
+      "book_name": "2 Chronicles",
+      "path": "second-chronicles.json",
+      "node_count": 117,
+      "git_blob_sha": "662010afb9f21f059954d38762385b272be02bf8"
+    },
+    {
+      "book_code": "EZR",
+      "book_name": "Ezra",
+      "path": "ezra.json",
+      "node_count": 37,
+      "git_blob_sha": "3784d150aade1361c42e02eee88e56a4a0abfe5a"
+    },
+    {
+      "book_code": "NEH",
+      "book_name": "Nehemiah",
+      "path": "nehemiah.json",
+      "node_count": 39,
+      "git_blob_sha": "c01dbb8dff337d818b2f4257c6ce8c5b8b6542d5"
+    },
+    {
+      "book_code": "EST",
+      "book_name": "Esther",
+      "path": "esther.json",
+      "node_count": 35,
+      "git_blob_sha": "27c1fa9a4fef112e21fef701a5f92e7c9eebc997"
+    },
+    {
+      "book_code": "JOB",
+      "book_name": "Job",
+      "path": "job.json",
+      "node_count": 67,
+      "git_blob_sha": "33831459ac834daac46c8770b6cedfeaa6ec9bf9"
+    },
+    {
+      "book_code": "PSA",
+      "book_name": "Psalms",
+      "path": "psalms.json",
+      "node_count": 5,
+      "git_blob_sha": "ddbdff4bbb5f81f200b20ce40fac2d8f265779ad"
+    },
+    {
+      "book_code": "PRO",
+      "book_name": "Proverbs",
+      "path": "proverbs.json",
+      "node_count": 39,
+      "git_blob_sha": "072473738759716aeac652088adf442dc72f49e0"
+    },
+    {
+      "book_code": "ECC",
+      "book_name": "Ecclesiastes",
+      "path": "ecclesiastes.json",
+      "node_count": 34,
+      "git_blob_sha": "28adb23da3d04e76907dfc64676a7676703ca3d7"
+    },
+    {
+      "book_code": "SNG",
+      "book_name": "Song of Solomon",
+      "path": "song-of-solomon.json",
+      "node_count": 12,
+      "git_blob_sha": "03b52fd12e6c1e4ddb888510d6491b303cfaefbd"
+    },
+    {
+      "book_code": "ISA",
+      "book_name": "Isaiah",
+      "path": "isaiah.json",
+      "node_count": 116,
+      "git_blob_sha": "968a4ce38fa3767dc9f30b791695f675945bb8f7"
+    },
+    {
+      "book_code": "JER",
+      "book_name": "Jeremiah",
+      "path": "jeremiah.json",
+      "node_count": 81,
+      "git_blob_sha": "15ece7c84839f6a19395d756b572a7de02f25abc"
+    },
+    {
+      "book_code": "LAM",
+      "book_name": "Lamentations",
+      "path": "lamentations.json",
+      "node_count": 8,
+      "git_blob_sha": "0067538d1fdeaa56456c958325289231d1f640d3"
+    },
+    {
+      "book_code": "EZK",
+      "book_name": "Ezekiel",
+      "path": "ezekiel.json",
+      "node_count": 121,
+      "git_blob_sha": "fccf9259cd4c81be3fdb1445313c098e718371ba"
+    },
+    {
+      "book_code": "DAN",
+      "book_name": "Daniel",
+      "path": "daniel.json",
+      "node_count": 45,
+      "git_blob_sha": "0dd7b7dad7fec1f7441d9703113805e88bc1d531"
+    },
+    {
+      "book_code": "HOS",
+      "book_name": "Hosea",
+      "path": "hosea.json",
+      "node_count": 24,
+      "git_blob_sha": "47a463502cf7b82ee40ddd2143887e442e6d493f"
+    },
+    {
+      "book_code": "JOL",
+      "book_name": "Joel",
+      "path": "joel.json",
+      "node_count": 13,
+      "git_blob_sha": "ec561c49ff04e81bf93d079b15f4f194c3ec9015"
+    },
+    {
+      "book_code": "AMO",
+      "book_name": "Amos",
+      "path": "amos.json",
+      "node_count": 30,
+      "git_blob_sha": "fe59f871c9c2b40aeb5b0ca039f8b5f08e231c1d"
+    },
+    {
+      "book_code": "OBA",
+      "book_name": "Obadiah",
+      "path": "obadiah.json",
+      "node_count": 6,
+      "git_blob_sha": "007e248bbeefb591f37f7f257dd31510e08b3a0e"
+    },
+    {
+      "book_code": "JON",
+      "book_name": "Jonah",
+      "path": "jonah.json",
+      "node_count": 11,
+      "git_blob_sha": "f896b5edc5075df108e75f2c6d5b0ea1ade99028"
+    },
+    {
+      "book_code": "MIC",
+      "book_name": "Micah",
+      "path": "micah.json",
+      "node_count": 22,
+      "git_blob_sha": "a073f1c0ddecd3cf7a2bce748696814f577b97a9"
+    },
+    {
+      "book_code": "NAM",
+      "book_name": "Nahum",
+      "path": "nahum.json",
+      "node_count": 9,
+      "git_blob_sha": "f35c5936d63be4d485e6dc4bdf7616c671b79397"
+    },
+    {
+      "book_code": "HAB",
+      "book_name": "Habakkuk",
+      "path": "habakkuk.json",
+      "node_count": 7,
+      "git_blob_sha": "25f704c0b7cecfa21f09fb5c112d377bb570226f"
+    },
+    {
+      "book_code": "ZEP",
+      "book_name": "Zephaniah",
+      "path": "zephaniah.json",
+      "node_count": 13,
+      "git_blob_sha": "109744f2bd02d311e6f2feb844ead30bd4140e11"
+    },
+    {
+      "book_code": "HAG",
+      "book_name": "Haggai",
+      "path": "haggai.json",
+      "node_count": 5,
+      "git_blob_sha": "d6ce7771603cc531f74e873f3f01850312ec3cc0"
+    },
+    {
+      "book_code": "ZEC",
+      "book_name": "Zechariah",
+      "path": "zechariah.json",
+      "node_count": 30,
+      "git_blob_sha": "7683164b0e6c1e0fab0b31d33dfc304b8a2f3658"
+    },
+    {
+      "book_code": "MAL",
+      "book_name": "Malachi",
+      "path": "malachi.json",
+      "node_count": 8,
+      "git_blob_sha": "0c313be81cd44edfc1dcf611bb64738f4e817179"
+    },
+    {
+      "book_code": "MAT",
+      "book_name": "Matthew",
+      "path": "matthew.json",
+      "node_count": 193,
+      "git_blob_sha": "ffa229b0c093a848de6cb550377a1d99eb05650e"
+    },
+    {
+      "book_code": "MRK",
+      "book_name": "Mark",
+      "path": "mark.json",
+      "node_count": 127,
+      "git_blob_sha": "9d2a22934279e4b2fdc0e12719a2c337d37b0c3b"
+    },
+    {
+      "book_code": "LUK",
+      "book_name": "Luke",
+      "path": "luke.json",
+      "node_count": 199,
+      "git_blob_sha": "6db7e2d98642c7bb7ce411c6c0198ddd1af2cb0f"
+    },
+    {
+      "book_code": "JHN",
+      "book_name": "John",
+      "path": "john.json",
+      "node_count": 112,
+      "git_blob_sha": "ea57ba66e6f324610eea620af8eeec7cc85b7980"
+    },
+    {
+      "book_code": "ACT",
+      "book_name": "Acts",
+      "path": "acts.json",
+      "node_count": 149,
+      "git_blob_sha": "f9a96d2fb099702a9767b7ee3462d95b69ac0edc"
+    },
+    {
+      "book_code": "ROM",
+      "book_name": "Romans",
+      "path": "romans.json",
+      "node_count": 60,
+      "git_blob_sha": "511cad7027d9eaf77a4bb7024789682f2a0a5043"
+    },
+    {
+      "book_code": "1CO",
+      "book_name": "1 Corinthians",
+      "path": "first-corinthians.json",
+      "node_count": 61,
+      "git_blob_sha": "57cc918b10000e0e6da969920110317d6c0af1fc"
+    },
+    {
+      "book_code": "2CO",
+      "book_name": "2 Corinthians",
+      "path": "second-corinthians.json",
+      "node_count": 33,
+      "git_blob_sha": "a399f34dbe677e4c2266ab7189141fb49e63b0e7"
+    },
+    {
+      "book_code": "GAL",
+      "book_name": "Galatians",
+      "path": "galatians.json",
+      "node_count": 29,
+      "git_blob_sha": "75c462d2b9fc7fc9d21f45be9a053f75dff07778"
+    },
+    {
+      "book_code": "EPH",
+      "book_name": "Ephesians",
+      "path": "ephesians.json",
+      "node_count": 22,
+      "git_blob_sha": "88f0d10b36e2802480bab3985f8b8fa67b25649a"
+    },
+    {
+      "book_code": "PHP",
+      "book_name": "Philippians",
+      "path": "philippians.json",
+      "node_count": 22,
+      "git_blob_sha": "533ca4a27d96dca53ed70053b269f8b1679f1dd2"
+    },
+    {
+      "book_code": "COL",
+      "book_name": "Colossians",
+      "path": "colossians.json",
+      "node_count": 18,
+      "git_blob_sha": "1db61229e3414777a59a8d72a3d409d69be1d7f3"
+    },
+    {
+      "book_code": "1TH",
+      "book_name": "1 Thessalonians",
+      "path": "first-thessalonians.json",
+      "node_count": 15,
+      "git_blob_sha": "1cc5987136be50ef31c53a38347da9a8a55fef7d"
+    },
+    {
+      "book_code": "2TH",
+      "book_name": "2 Thessalonians",
+      "path": "second-thessalonians.json",
+      "node_count": 10,
+      "git_blob_sha": "b108668ea70d8d7519146af87a6152a8fa69318b"
+    },
+    {
+      "book_code": "1TI",
+      "book_name": "1 Timothy",
+      "path": "first-timothy.json",
+      "node_count": 27,
+      "git_blob_sha": "cdecb8fecf5dd2e81f2dae3fd1ec200e40e9ae9f"
+    },
+    {
+      "book_code": "2TI",
+      "book_name": "2 Timothy",
+      "path": "second-timothy.json",
+      "node_count": 15,
+      "git_blob_sha": "a9de17f9e56095617ec22e2262e9981bdbb83f93"
+    },
+    {
+      "book_code": "TIT",
+      "book_name": "Titus",
+      "path": "titus.json",
+      "node_count": 11,
+      "git_blob_sha": "94f4ac8bf6708a15440d080b3a358ba6ec5140aa"
+    },
+    {
+      "book_code": "PHM",
+      "book_name": "Philemon",
+      "path": "philemon.json",
+      "node_count": 4,
+      "git_blob_sha": "2ed2523cd451857bf63b2e0d5fa277c301f0e6ad"
+    },
+    {
+      "book_code": "HEB",
+      "book_name": "Hebrews",
+      "path": "hebrews.json",
+      "node_count": 43,
+      "git_blob_sha": "c1110cdd374c1e2f1f9c05df73bbbbccbe7bb562"
+    },
+    {
+      "book_code": "JAS",
+      "book_name": "James",
+      "path": "james.json",
+      "node_count": 19,
+      "git_blob_sha": "4bfe18a2cf871f8f13738327406385e15075d5d4"
+    },
+    {
+      "book_code": "1PE",
+      "book_name": "1 Peter",
+      "path": "first-peter.json",
+      "node_count": 17,
+      "git_blob_sha": "2fbdec42ada80c32b22e91d93e0d0aae1db27db3"
+    },
+    {
+      "book_code": "2PE",
+      "book_name": "2 Peter",
+      "path": "second-peter.json",
+      "node_count": 12,
+      "git_blob_sha": "8e79a4c7150610fb9bd241b962176f418b62d420"
+    },
+    {
+      "book_code": "1JN",
+      "book_name": "1 John",
+      "path": "first-john.json",
+      "node_count": 28,
+      "git_blob_sha": "e81770817bd863a4452b1f455a8526961ef3c5d2"
+    },
+    {
+      "book_code": "2JN",
+      "book_name": "2 John",
+      "path": "second-john.json",
+      "node_count": 4,
+      "git_blob_sha": "a68f2cd711e9416505df168bfe95266597b009a8"
+    },
+    {
+      "book_code": "3JN",
+      "book_name": "3 John",
+      "path": "third-john.json",
+      "node_count": 6,
+      "git_blob_sha": "1d92d696cd2b6b0cc6b3803f09c237ad655350b3"
+    },
+    {
+      "book_code": "JUD",
+      "book_name": "Jude",
+      "path": "jude.json",
+      "node_count": 14,
+      "git_blob_sha": "c2c95c61d9fc7b05a62296bc19cb47717a41c317"
+    },
+    {
+      "book_code": "REV",
+      "book_name": "Revelation",
+      "path": "revelation.json",
+      "node_count": 124,
+      "git_blob_sha": "d2580e1b5473b9a8fc0906d9289d55e892977c45"
+    }
+  ]
+}
