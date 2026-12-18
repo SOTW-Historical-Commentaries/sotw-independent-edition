@@ -91,7 +91,7 @@ def main():
     (site/'mobile-bible-beta/verse-word-preview.js').write_bytes(preview)
     t=html.read_text(encoding='utf-8')
     require(t.count('</body>')==1,'Unexpected preview entrypoint')
-    html.write_text(t.replace('</body>','<script src="../mobile-bible-beta/verse-word-preview.js?v=20261218-preview1"></script>\\n</body>'),encoding='utf-8')
+    html.write_text(t.replace('</body>','<script src="../mobile-bible-beta/verse-word-preview.js?v=20261218-preview1"></script>\n</body>'),encoding='utf-8')
     s=sw.read_text(encoding='utf-8')
     require(s.count('const SHELL=[')==1,'Unexpected preview cache baseline')
     sw.write_text(s.replace('const SHELL=[','const SHELL=["../mobile-bible-beta/verse-word-preview.js?v=20261218-preview1",'),encoding='utf-8')
