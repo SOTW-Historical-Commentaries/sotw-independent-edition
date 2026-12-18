@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/independent-test-pages.yml'
+      - 'release-overlay/**'
+      - 'scripts/apply-independent-outline.py'
 permissions:
   contents: write
   pages: write
@@ -43,7 +45,12 @@ jobs:
           test "$(find . -type l | wc -l)" -eq 0
       - name: Prepare separate browser-test site
         run: python3 scripts/prepare-independent-pages.py source "$RUNNER_TEMP/independent-pages"
-      - name: Preserve exact source in this repository
+      - name: Apply and verify independent outline release overlay
+        run: |
+          python3 scripts/apply-independent-outline.py "$RUNNER_TEMP/independent-pages" --import-missing
+          node --check "$RUNNER_TEMP/independent-pages/mobile-bible-beta/outline-mode.js"
+          node --check "$RUNNER_TEMP/independent-pages/mobile-bible-sotw/sw.js"
+      - name: Preserve exact source and verified local outline data in this repository
         shell: bash
         run: |
           set -euo pipefail
@@ -52,16 +59,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config core.autocrlf false
           # The preserved source sits under source/, so its original workflows are inert.
-          git add -f -- source
+          git add -f -- source release-overlay/api/outlines/v1
           test "$(git ls-files source | wc -l)" -eq 8902
+          test "$(git ls-files release-overlay/api/outlines/v1 | wc -l)" -eq 68
+          git diff --cached --name-only | while read -r p; do
+            case "$p" in source/*|release-overlay/api/outlines/v1/*.json) ;; *) exit 1;; esac
+          done
           if ! git diff --cached --quiet; then
             git fetch origin main
             test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-            git commit -m "Preserve verified independent source snapshot (8902 files)"
+            git commit -m "Preserve independent source and 68 verified local outline files"
             git push origin HEAD:refs/heads/main
           fi
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
-          echo "Verified independent source saved in repository under source/." >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified independent source and 68 pinned outline files saved locally; 66 books / 3,474 ranges." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
