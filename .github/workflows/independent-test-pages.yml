@@ -49,6 +49,7 @@ jobs:
         run: |
           python3 scripts/apply-independent-outline.py "$RUNNER_TEMP/independent-pages" --import-missing
           node --check "$RUNNER_TEMP/independent-pages/mobile-bible-beta/outline-mode.js"
+          node --check "$RUNNER_TEMP/independent-pages/mobile-bible-beta/verse-word-preview.js"
           node --check "$RUNNER_TEMP/independent-pages/mobile-bible-sotw/sw.js"
       - name: Preserve exact source and verified local outline data in this repository
         shell: bash
